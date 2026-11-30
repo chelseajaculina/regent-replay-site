@@ -41,5 +41,6 @@ function render(event) {
   }
 }
 
+if (!location.hash || location.hash === "#/" || location.hash === "#") history.replaceState(null, "", "#/team"); // the home page is Team Overview
 addEventListener("hashchange", render);
 load();
