@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T19:12:17.168Z",
+ "generatedAt": "2026-11-30T19:25:04.373Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -690,5 +690,59 @@
   "att": 0,
   "attributed": 0,
   "legacy": 0
+ },
+ "playByPlay": {
+  "dlXOjV94G9g": {
+   "opponent": "Leigh Longhorns",
+   "date": "2026-11-19",
+   "plays": [
+    {
+     "id": 2,
+     "period": null,
+     "label": "3PT made",
+     "text": "#3 Arabella Valbuena made a 3-pointer from the right wing.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 2
+    },
+    {
+     "id": 1,
+     "period": 1,
+     "label": "Turnover",
+     "text": "#11 Maariyah Alizai turned the ball over.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 1
+    }
+   ]
+  },
+  "haHEF7q3dQY": {
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "plays": [
+    {
+     "id": 3,
+     "period": null,
+     "label": "3PT missed",
+     "text": "#11 Maariyah Alizai missed a 3-pointer from the left corner.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 3
+    },
+    {
+     "id": 4,
+     "period": null,
+     "label": "Off. rebound",
+     "text": "#5 U'ilani Wells grabbed an offensive rebound.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 4
+    }
+   ]
+  }
  }
 }

@@ -81,3 +81,7 @@ tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 800; }
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .two { grid-template-columns: 1fr; }
   .topbar .tagline { display: none; }
 }
+.pbp-period { margin: 12px 0 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pbp { list-style: none; padding: 0; margin: 0; display: grid; }
+.pbp li { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #e6edf3; font-size: .88rem; }
+@media (max-width: 560px) { .pbp li { grid-template-columns: 1fr; gap: 2px; } }

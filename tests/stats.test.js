@@ -30,3 +30,13 @@ test("driveUrls builds preview and view links", () => {
   assert.equal(driveUrls("X").preview, "https://drive.google.com/file/d/X/preview");
   assert.equal(driveUrls("X").view, "https://drive.google.com/file/d/X/view");
 });
+
+import { playsFor } from "../js/model.js";
+test("playsFor groups by quarter and filters by player; missing game gives none", () => {
+  const snap = { playByPlay: { v: { plays: [
+    { id: 1, period: 1, text: "a", playerIds: ["p"] }, { id: 2, period: 1, text: "b", playerIds: ["q"] }, { id: 3, period: 2, text: "c", playerIds: ["p"] } ] } } };
+  assert.deepEqual(playsFor(snap, "v").map(g => [g.period, g.plays.length]), [[1, 2], [2, 1]]);
+  assert.deepEqual(playsFor(snap, "v", "p").map(g => [g.period, g.plays.length]), [[1, 1], [2, 1]]);
+  assert.deepEqual(playsFor(snap, "nope"), []);
+  assert.deepEqual(playsFor({}, "v"), []);
+});

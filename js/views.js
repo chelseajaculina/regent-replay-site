@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, effectiveFg, one, percent, perGame, points } from "./stats.js";
-import { gamesFor, playerRows, shotsOf, summary } from "./model.js";
+import { gamesFor, playerRows, playsFor, shotsOf, summary } from "./model.js";
 import { clipsForPlayer, driveUrls } from "./clips.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
@@ -25,7 +25,7 @@ export function rosterView(snapshot, squad, setSquad) {
     })) : h("p", { class: "empty" }, `No ${squad} players published yet.`));
 }
 
-export function profileView(snapshot, clips, playerId, gameId, setGame, openClip) {
+export function profileView(snapshot, clips, playerId, gameId, setGame, openClip, pbpAll = false, setPbpAll = () => {}) {
   const player = snapshot.players.find(p => p.id === playerId);
   if (!player) return h("div", {}, h("a", { class: "back", href: "#/" }, "← All players"), h("p", { class: "empty" }, "That player isn't on the roster."));
   const all = gamesFor(snapshot, player.id);
@@ -65,8 +65,22 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   const clipBlock = (title, list) => list.length ? h("div", { class: "panel" }, h("h2", {}, `${title} (${list.length})`),
     h("ul", { class: "clip-list" }, list.map(k => h("li", {}, h("button", { onclick: () => openClip(k) }, `▶ ${k.description} · ${mmss(k.start)}`))))) : null;
 
+  const pbp = (() => {
+    if (!selected) return h("div", { class: "panel" }, h("h2", {}, "Play by play"), h("p", { class: "muted" }, "Pick a game above to see its play by play."));
+    const groups = playsFor(snapshot, selected.videoId, pbpAll ? "" : player.id);
+    const clipFor = noteId => clips.find(k => k.id === noteId && k.driveId);
+    return h("div", { class: "panel" }, h("h2", {}, `Play by play · vs ${selected.opponent}`),
+      h("div", { class: "tabs", role: "group", "aria-label": "Play filter" },
+        h("button", { "aria-pressed": String(!pbpAll), onclick: () => setPbpAll(false) }, `#${player.number} ${player.name.split(/\s+/).pop()}`),
+        h("button", { "aria-pressed": String(pbpAll), onclick: () => setPbpAll(true) }, "All plays")),
+      groups.length ? groups.map(g => h("div", {}, h("h3", { class: "pbp-period" }, g.period ? `Quarter ${g.period}` : "Quarter not set"),
+        h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, p.label), h("span", {}, p.text),
+          clipFor(p.noteId) ? h("button", { class: "text-button", onclick: () => openClip({ ...clipFor(p.noteId), description: p.text }) }, "▶ Clip") : null)))))
+        : h("p", { class: "empty" }, selected && snapshot.playByPlay?.[selected.videoId] ? "No plays involve this player in this game." : "No play-by-play was published for this game."));
+  })();
+
   return h("div", {}, head, h("div", { class: "tabs" }, select), h("div", { class: "panel" }, h("div", { class: "tiles" }, tiles)),
-    h("div", { class: "two" }, chart, h("div", {}, defense)), h("div", { class: "panel" }, h("h2", {}, "Game log"), table),
+    h("div", { class: "two" }, chart, h("div", {}, defense)), h("div", { class: "panel" }, h("h2", {}, "Game log"), table), pbp,
     clipBlock("Offensive clips", c.off), clipBlock("Defensive clips", c.def));
 }
 

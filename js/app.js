@@ -2,7 +2,7 @@ import { h } from "./dom.js";
 import { clipModal, profileView, rosterView } from "./views.js";
 
 const app = document.getElementById("app");
-let snapshot = null, clips = [], squad = "Varsity", gameId = "", lastPlayer = "";
+let snapshot = null, clips = [], squad = "Varsity", gameId = "", lastPlayer = "", pbpAll = false;
 
 async function load() {
   try {
@@ -22,11 +22,12 @@ async function load() {
 function render(event) {
   if (!snapshot) return;
   if (event?.type === "hashchange") window.scrollTo(0, 0);
-  const match = location.hash.match(/^#\/player\/(.+)$/);
+  const match = location.hash.match(/^#\/player\/([^/]+)(?:\/game\/([^/]+))?$/);
   if (match) {
     const id = decodeURIComponent(match[1]);
-    if (id !== lastPlayer) { gameId = ""; lastPlayer = id; }
-    app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; render(); }, clip => clipModal(clip)));
+    gameId = match[2] ? decodeURIComponent(match[2]) : "";
+    if (id !== lastPlayer) lastPlayer = id;
+    app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), pbpAll, value => { pbpAll = value; render(); }));
   } else {
     lastPlayer = "";
     app.replaceChildren(rosterView(snapshot, squad, value => { squad = value; render(); }));
