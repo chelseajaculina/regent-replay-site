@@ -94,3 +94,32 @@ tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 800; }
 .mix b { text-align: right; }
 .tiny { font-size: .83rem; }
 @media (max-width: 560px) { .mix li { grid-template-columns: 110px 1fr 30px; } }
+
+/* Phones and tablets: the sidebar is hidden, so the page links sit under the top bar. */
+.mobile-nav { display: none; }
+@media (max-width: 860px) {
+  .mobile-nav { display: flex; gap: 6px; padding: 8px max(16px, 2.3vw); background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 64px; z-index: 19; }
+  .mobile-nav a { flex: 1; text-align: center; padding: 10px 8px; border-radius: 7px; font-weight: 650; font-size: .85rem; color: var(--ink); text-decoration: none; background: #f1f5f8; }
+  .mobile-nav a[aria-current="page"] { background: var(--navy); color: white; }
+  main { padding: 16px 16px 36px; }
+  .topbar { padding: 10px 16px; min-height: 56px; } .mobile-nav { top: 56px; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 1.7rem; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tiles b { font-size: 1.35rem; }
+  .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .roster-tile { padding: 12px 8px; } .roster-tile strong { font-size: .9rem; }
+  .status { font-size: .7rem; white-space: normal; text-align: right; }
+  .panel { padding: 12px; }
+  .tabs { width: 100%; } .tabs select { width: 100%; }
+  .modal { padding: 8px; } .modal .bar { flex-wrap: wrap; }
+}
+/* Touch screens: bigger tap targets, and 16px selects so iOS doesn't zoom in on focus. */
+@media (pointer: coarse) {
+  button, .tabs button { min-height: 40px; } button.text-button { min-height: 36px; }
+  select { font-size: 16px; min-height: 44px; }
+}
+/* Let wide content (the game log table) scroll inside its panel instead of widening the page. */
+main { grid-template-columns: minmax(0, 1fr); }
+main > div { min-width: 0; display: grid; gap: 14px; }
+.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }

@@ -24,7 +24,7 @@ function render(event) {
   if (event?.type === "hashchange") window.scrollTo(0, 0);
   const match = location.hash.match(/^#\/player\/([^/]+)(?:\/game\/([^/]+))?$/);
   const page = match || location.hash === "#/players" ? "players" : "team"; // Team Overview is the landing page; "#/" and "#/team" both open it
-  document.querySelectorAll(".sidebar nav a").forEach(a => {
+  document.querySelectorAll(".sidebar nav a, .mobile-nav a").forEach(a => {
     if (a.getAttribute("href") === (page === "team" ? "#/team" : "#/players")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (match) {
