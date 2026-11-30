@@ -9,7 +9,7 @@ export function court(shots) {
     svg("path", { d: "M44 6h12" }), svg("circle", { cx: 50, cy: 10.5, r: 1.8, stroke: "#c0742d" }));
   root.append(lines);
   for (const s of shots) root.append(s.made
-    ? svg("circle", { cx: s.x, cy: s.y, r: 2.2, fill: "#2f7fd1" })
+    ? svg("circle", { cx: s.x, cy: s.y, r: 2.2, fill: "#102747" })
     : svg("path", { d: `M${s.x - 1.8} ${s.y - 1.8}l3.6 3.6m0-3.6l-3.6 3.6`, stroke: "#8a99a8", "stroke-width": .9, "stroke-linecap": "round", fill: "none" }));
   return root;
 }
