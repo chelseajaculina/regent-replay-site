@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, effectiveFg, one, percent, perGame, points } from "./stats.js";
-import { gamesFor, playerRows, playsFor, shotsOf, summary } from "./model.js";
+import { gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { clipsForPlayer, driveUrls } from "./clips.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
@@ -94,4 +94,52 @@ export function clipModal(clip, close) {
       h("iframe", { src: urls.preview, allow: "autoplay", allowfullscreen: true, title: clip.description })));
   document.addEventListener("keydown", onKey);
   document.body.append(modal);
+}
+
+export function teamView(snapshot, squad, setSquad, key = "", setKey = () => {}) {
+  const squads = ["Varsity", "JV"];
+  const allGames = teamGames(snapshot, squad);
+  const picked = allGames.find(g => g.key === key);
+  const games = picked ? [picked] : allGames, t = teamSeason(games), gp = t.gp;
+  const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
+  const per = value => gp ? one(value / gp) : "—";
+  const stat = value => picked ? value : per(value); // one game shows totals; all games show per-game averages
+  const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", {}, "Combined stats for every player logged in each game."),
+    h("div", { class: "tabs", role: "group", "aria-label": "Squad" }, squads.map(s =>
+      h("button", { "aria-pressed": String(s === squad), onclick: () => setSquad(s) }, `${s} (${snapshot.players.filter(p => p.squad === s).length})`)),
+      allGames.length ? h("select", { "aria-label": "Game", onchange: e => setKey(e.target.value) },
+        h("option", { value: "" }, `All games (${allGames.length})`),
+        allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null)));
+  if (!allGames.length) return h("div", {}, heading, h("p", { class: "empty" }, `No ${squad} games published yet.`));
+
+  const tiles = h("div", { class: "panel" }, h("div", { class: "tiles" },
+    tile("GP", gp), tile(picked ? "PTS" : "PPG", stat(t.pts)), tile(picked ? "REB" : "RPG", stat(t.reb)), tile(picked ? "AST" : "APG", stat(t.ast)), tile(picked ? "STL" : "SPG", stat(t.stl)), tile(picked ? "BLK" : "BPG", stat(t.blk)), tile(picked ? "TOV" : "TOPG", stat(t.tov)), tile("FG%", percent(t.fgm, t.fga) + "%"),
+    tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("FT%", percent(t.ftm, t.fta) + "%"), tile("eFG%", one(effectiveFg(t)) + "%"), tile(picked ? "OREB" : "OREB/G", stat(t.oreb))));
+
+  const cell = (...v) => v.map(x => h("td", {}, x));
+  const lines = g => cell(points(g), g.reb, g.ast, g.stl, g.blk, g.tov, `${g.fgm}-${g.fga}`, `${g.tpm}-${g.tpa}`, `${g.ftm}-${g.fta}`);
+  const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", {},
+    h("thead", {}, h("tr", {}, ["Game", "PTS", "REB", "AST", "STL", "BLK", "TOV", "FG", "3P", "FT"].map(x => h("th", {}, x)))),
+    h("tbody", {}, games.map(g => h("tr", {}, h("td", {}, `vs ${g.opponent} · ${shortDate(g.date)}`), lines(g)))),
+    picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines(t))))));
+
+  const board = (title, stat) => {
+    const list = leaders(snapshot, squad, stat, 3, key);
+    return h("div", {}, h("h3", { class: "pbp-period" }, title), list.length
+      ? h("ol", { class: "leaders" }, list.map(r => h("li", {}, h("a", { href: `#/player/${encodeURIComponent(r.player.id)}` }, `#${r.player.number} ${r.player.name}`), h("b", {}, one(r.avg)))))
+      : h("p", { class: "muted tiny" }, "None yet"));
+  };
+  const leadersPanel = h("div", { class: "panel" }, h("h2", {}, picked ? "Leaders" : "Leaders (per game)"),
+    board("Points", "pts"), board("Rebounds", "reb"), board("Assists", "ast"), board("Steals", "stl"), board("Blocks", "blk"));
+
+  const shots = games.flatMap(g => shotsOf(g.rows)), made = shots.filter(s => s.made).length;
+  const chart = h("div", { class: "panel" }, h("h2", {}, `Team shot chart (${picked ? "this game" : "all games"})`), court(shots),
+    h("ul", { class: "legend" }, h("li", {}, h("span", { class: "dot made" }), ` Made (${made})`), h("li", {}, h("span", { class: "x" }, "×"), ` Missed (${shots.length - made})`)));
+
+  const mix = offenseMix(games), top = mix.length ? mix[0][1] : 1;
+  const mixPanel = h("div", { class: "panel" }, h("h2", {}, "How shots were created"),
+    mix.length ? h("ul", { class: "mix" }, mix.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar", style: `width:${Math.max(4, n / top * 100)}%` }), h("b", {}, n))))
+      : h("p", { class: "muted" }, "No shot types logged yet."));
+
+  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), table, mixPanel);
 }

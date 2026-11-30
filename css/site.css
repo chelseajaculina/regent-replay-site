@@ -67,7 +67,7 @@ th, td { padding: 7px 9px; border-bottom: 1px solid #e6edf3; vertical-align: mid
 tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 800; }
 .shot-court { width: 100%; max-width: 360px; display: block; margin: 0 auto; background: #fbfcfe; border: 1px solid var(--line); border-radius: 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 6px 0 0; margin: 0; font-size: .82rem; color: var(--muted); }
-.dot.made { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); } .legend .x { font-weight: 800; }
+.dot.made { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #1e8e3e; } .legend .x { font-weight: 800; color: #d93025; }
 .clip-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .clip-list button { width: 100%; justify-content: flex-start; text-align: left; }
 .callout { padding: 10px 12px; border-radius: 8px; background: #fff8ee; border: 1px solid #e9dabb; color: #704e1e; }
@@ -85,3 +85,12 @@ tfoot th, tfoot td { border-top: 2px solid var(--line); font-weight: 800; }
 .pbp { list-style: none; padding: 0; margin: 0; display: grid; }
 .pbp li { display: grid; grid-template-columns: 110px 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #e6edf3; font-size: .88rem; }
 @media (max-width: 560px) { .pbp li { grid-template-columns: 1fr; gap: 2px; } }
+
+.leaders { list-style: none; padding: 0; margin: 0; display: grid; }
+.leaders li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid #e6edf3; font-size: .88rem; }
+.mix { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.mix li { display: grid; grid-template-columns: 150px 1fr 36px; gap: 10px; align-items: center; font-size: .88rem; }
+.mix .bar { display: block; height: 10px; border-radius: 5px; background: var(--navy); }
+.mix b { text-align: right; }
+.tiny { font-size: .83rem; }
+@media (max-width: 560px) { .mix li { grid-template-columns: 110px 1fr 30px; } }

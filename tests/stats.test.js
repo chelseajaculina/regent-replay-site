@@ -40,3 +40,43 @@ test("playsFor groups by quarter and filters by player; missing game gives none"
   assert.deepEqual(playsFor(snap, "nope"), []);
   assert.deepEqual(playsFor({}, "v"), []);
 });
+
+import { teamGames, teamSeason, leaders, offenseMix } from "../js/model.js";
+const team = () => ({
+  players: [{ id: "a", number: 1, name: "A", squad: "Varsity" }, { id: "b", number: 2, name: "B", squad: "Varsity" }, { id: "j", number: 9, name: "J", squad: "JV" }],
+  games: [
+    g("1", { playerId: "a", videoId: "v1", opponent: "X", tov: 1, offense: { "Put Back": 1, "Cuts": 2 } }),
+    g("1", { playerId: "b", videoId: "v1", opponent: "X", tov: 2, fgm: 1, fga: 1, tpm: 0, tpa: 0, ftm: 0, fta: 0, offense: { "Put Back": 2 } }),
+    g("2", { playerId: "a", videoId: "v2", opponent: "Y", tov: 0 }),
+    g("3", { playerId: "j", videoId: "v3", opponent: "Z" }),
+  ],
+});
+test("teamGames combines players per game, only for the squad, oldest first", () => {
+  const games = teamGames(team(), "Varsity");
+  assert.deepEqual(games.map(x => [x.videoId, x.rows.length]), [["v1", 2], ["v2", 1]]);
+  assert.equal(games[0].pts, 9 + 2);
+  assert.equal(games[0].tov, 3);
+  assert.deepEqual(teamGames(team(), "JV").map(x => x.videoId), ["v3"]);
+  assert.deepEqual(teamGames(team(), "Nope"), []);
+});
+test("teamSeason counts games, not player rows", () => {
+  const s = teamSeason(teamGames(team(), "Varsity"));
+  assert.equal(s.gp, 2); assert.equal(s.pts, 9 + 2 + 9); assert.equal(s.tov, 3);
+  assert.equal(teamSeason([]).gp, 0);
+});
+test("leaders rank by per-game average and skip players with none", () => {
+  const l = leaders(team(), "Varsity", "pts");
+  assert.deepEqual(l.map(r => r.player.id), ["a", "b"]);
+  assert.equal(l[0].avg, 9);
+  assert.deepEqual(leaders(team(), "Varsity", "blk"), []);
+});
+test("offenseMix sums action counts across players, most used first", () => {
+  assert.deepEqual(offenseMix(teamGames(team(), "Varsity")), [["Put Back", 3], ["Cuts", 2]]);
+});
+test("leaders can be narrowed to one game", () => {
+  const snap = team();
+  snap.games.push(g("4", { playerId: "b", videoId: "v2", opponent: "Y", fgm: 5 }));
+  assert.deepEqual(leaders(snap, "Varsity", "pts", 3, "v2").map(r => r.player.id), ["b", "a"]);
+  assert.equal(leaders(snap, "Varsity", "pts", 3, "v2")[0].avg, 13);
+  assert.deepEqual(leaders(snap, "Varsity", "pts", 3, "nope"), []);
+});

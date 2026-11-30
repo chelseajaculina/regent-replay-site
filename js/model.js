@@ -17,3 +17,43 @@ export function playsFor(snapshot, videoId, playerId = "") {
   }
   return groups;
 }
+
+export const gameKey = g => g.videoId || `${g.date}|${g.opponent}`;
+const sumKey = (rows, key) => rows.reduce((a, g) => a + (g[key] || 0), 0);
+// Team line for a set of player rows: the usual totals plus turnovers, rebound split and fouls. gp is set by the caller (games, not player rows).
+export const teamLine = rows => ({ ...totals(rows), oreb: sumKey(rows, "oreb"), dreb: sumKey(rows, "dreb"), tov: sumKey(rows, "tov"), pf: sumKey(rows, "pf"), deflections: sumKey(rows, "deflections") });
+
+// One entry per game the squad played, combining every player's row for it, oldest first.
+export function teamGames(snapshot, squad) {
+  const ids = new Set(snapshot.players.filter(p => p.squad === squad).map(p => p.id));
+  const byGame = new Map();
+  for (const g of snapshot.games) {
+    if (!ids.has(g.playerId)) continue;
+    const key = gameKey(g);
+    if (!byGame.has(key)) byGame.set(key, []);
+    byGame.get(key).push(g);
+  }
+  return [...byGame.entries()].map(([key, rows]) => ({ key, videoId: rows[0].videoId, date: rows[0].date, opponent: rows[0].opponent, rows, ...teamLine(rows), gp: 1 }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// The squad's season line across its games.
+export function teamSeason(games) {
+  const rows = games.flatMap(g => g.rows);
+  return { ...teamLine(rows), gp: games.length };
+}
+
+// Top players for one counting stat, by per-game average (needs at least one game). key narrows it to one game ("" = all games).
+export function leaders(snapshot, squad, stat, limit = 3, key = "") {
+  return snapshot.players.filter(p => p.squad === squad).map(p => {
+    const t = totals(gamesFor(snapshot, p.id).filter(g => !key || gameKey(g) === key));
+    return { player: p, gp: t.gp, total: t[stat], avg: t.gp ? t[stat] / t.gp : 0 };
+  }).filter(r => r.gp > 0 && r.total > 0).sort((a, b) => b.avg - a.avg || b.total - a.total).slice(0, limit);
+}
+
+// How the squad's shots were created, from each game's offensive action counts, most used first.
+export function offenseMix(games) {
+  const counts = {};
+  for (const g of games) for (const row of g.rows) for (const [name, n] of Object.entries(row.offense || {})) counts[name] = (counts[name] || 0) + (n || 0);
+  return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+}
