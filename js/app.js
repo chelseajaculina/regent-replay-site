@@ -22,16 +22,17 @@ async function load() {
 function render(event) {
   if (!snapshot) return;
   if (event?.type === "hashchange") window.scrollTo(0, 0);
-  const onTeam = location.hash === "#/team";
-  document.querySelectorAll(".sidebar nav a").forEach(a => a.toggleAttribute("aria-current", (a.getAttribute("href") === "#/team") === onTeam));
-  document.querySelectorAll(".sidebar nav a[aria-current]").forEach(a => a.setAttribute("aria-current", "page"));
   const match = location.hash.match(/^#\/player\/([^/]+)(?:\/game\/([^/]+))?$/);
+  const page = match || location.hash === "#/players" ? "players" : "team"; // Team Overview is the landing page; "#/" and "#/team" both open it
+  document.querySelectorAll(".sidebar nav a").forEach(a => {
+    if (a.getAttribute("href") === (page === "team" ? "#/team" : "#/players")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
   if (match) {
     const id = decodeURIComponent(match[1]);
     gameId = match[2] ? decodeURIComponent(match[2]) : "";
     if (id !== lastPlayer) lastPlayer = id;
     app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), pbpAll, value => { pbpAll = value; render(); }));
-  } else if (onTeam) {
+  } else if (page === "team") {
     lastPlayer = "";
     app.replaceChildren(teamView(snapshot, squad, value => { squad = value; teamGame = ""; render(); }, teamGame, value => { teamGame = value; render(); }));
   } else {

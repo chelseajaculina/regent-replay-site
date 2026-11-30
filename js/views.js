@@ -27,13 +27,13 @@ export function rosterView(snapshot, squad, setSquad) {
 
 export function profileView(snapshot, clips, playerId, gameId, setGame, openClip, pbpAll = false, setPbpAll = () => {}) {
   const player = snapshot.players.find(p => p.id === playerId);
-  if (!player) return h("div", {}, h("a", { class: "back", href: "#/" }, "← All players"), h("p", { class: "empty" }, "That player isn't on the roster."));
+  if (!player) return h("div", {}, h("a", { class: "back", href: "#/players" }, "← All players"), h("p", { class: "empty" }, "That player isn't on the roster."));
   const all = gamesFor(snapshot, player.id);
   const selected = all.find(g => g.id === gameId);
   const rows = selected ? [selected] : all;
   const t = summary(rows), pg = perGame(t);
   const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
-  const head = h("div", { class: "page-heading" }, h("div", {}, h("a", { class: "back", href: "#/" }, "← All players"),
+  const head = h("div", { class: "page-heading" }, h("div", {}, h("a", { class: "back", href: "#/players" }, "← All players"),
     h("h1", {}, `#${player.number} ${player.name}`), h("p", {}, [player.squad, player.position, player.grade ? "Grade " + player.grade : ""].filter(Boolean).join(" · "))));
   if (!all.length) return h("div", {}, head, h("p", { class: "empty" }, "No games published for this player yet."));
 
