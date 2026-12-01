@@ -154,3 +154,10 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
   .mobile-nav a[aria-current="page"] { background: var(--navy); color: #fff; }
   main { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Logo in the banner (web and phone) */
+.topbar .logo { display: block; flex: none; line-height: 0; }
+.topbar .logo svg { height: 44px; width: auto; aspect-ratio: 1430 / 590; display: block; }
+@media (max-width: 860px) { .topbar { gap: 10px; } .topbar .logo svg { height: 38px; } .topbar .brand { font-size: 1.05rem; } }
+.standalone .topbar .logo svg { height: 40px; }
+.standalone .topbar .brand { font-size: 1.15rem; }
