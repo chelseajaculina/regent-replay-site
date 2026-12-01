@@ -144,12 +144,13 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 .standalone .topbar { padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: 12px; min-height: calc(72px + env(safe-area-inset-top, 0px)); }
 .standalone .topbar .brand { font-size: 1.3rem; }
 
-/* Phone: Team Overview / Player Analytics live in a bottom tab bar. Larger screens keep the tabs under the top banner. */
+/* Phone: Team Overview / Player Analytics live in a bottom bar, styled like the tabs under the top banner (navy pill when active). Larger screens keep the tabs under the top banner. */
 @media (max-width: 860px) {
-  .mobile-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30; padding: 0 0 env(safe-area-inset-bottom, 0px);
+  .mobile-nav { display: flex; gap: 8px; position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30;
+    padding: 10px max(14px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-right));
     background: var(--paper); border-top: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -6px 16px -10px #0a1d3650; }
-  .mobile-nav a { flex: none; display: grid; place-items: center; min-height: 54px; padding: 8px 6px; border-radius: 0; background: transparent; border-top: 3px solid transparent;
-    color: var(--muted); font-weight: 700; font-size: .85rem; text-decoration: none; }
-  .mobile-nav a[aria-current="page"] { background: transparent; color: var(--navy); border-top-color: var(--navy); }
-  main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-nav a { flex: 1; display: block; text-align: center; min-height: 0; padding: 12px 8px; border-radius: 7px; border-top: 0;
+    background: #f1f5f8; color: var(--ink); font-weight: 650; font-size: .9rem; text-decoration: none; }
+  .mobile-nav a[aria-current="page"] { background: var(--navy); color: #fff; }
+  main { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
