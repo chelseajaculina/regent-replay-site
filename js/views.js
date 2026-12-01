@@ -109,8 +109,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
       h("p", { class: "muted tiny" }, `Coverage: ${cov.attributed} of ${cov.att} logged opponent field goals name a shot defender. Defended FG% is attributed makes ÷ attributed attempts, not an overall defensive rating.`));
     const sum = h("div", { class: "panel" }, h("h2", {}, "Defensive summary"), h("ul", { class: "kv" },
       kv("Blocks", t.blk), kv("Steals", t.stl), kv("Rebounds", t.reb), kv("Contests", sumOf("contested")), kv("Deflections", sumOf("deflections"))));
-    const byAction = h("div", { class: "panel" }, h("h2", {}, "Defense by action"), bars(Object.entries(sumMap(rows, "defense"))));
-    return h("div", {}, top, h("div", { class: "two", style: "margin-top:14px" }, sum, byAction));
+    return h("div", {}, top, h("div", { class: "two", style: "margin-top:14px" }, sum));
   };
 
   const clipsTab = () => {
