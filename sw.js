@@ -2,10 +2,10 @@
 //  - App files (pages, scripts, styles, icons): cached on install; served from cache, refreshed in the background.
 //  - Published data (data/*.json): always tried on the network first so new stats show up, with the last copy as the offline fallback.
 // Bump VERSION when the files change shape so old caches are dropped.
-const VERSION = "v9";
+const VERSION = "v10";
 const SHELL = `rr-shell-${VERSION}`;
 const DATA = `rr-data-${VERSION}`;
-const FILES = ["./", "index.html", "manifest.webmanifest", "css/site.css", "js/app.js", "js/views.js", "js/model.js", "js/stats.js", "js/court.js", "js/clips.js", "js/dom.js",
+const FILES = ["./", "index.html", "manifest.webmanifest", "css/site.css", "js/app.js", "js/views.js", "js/model.js", "js/report.js", "js/stats.js", "js/court.js", "js/clips.js", "js/dom.js",
   "img/notre-dame-regents-basketball.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", event => {
