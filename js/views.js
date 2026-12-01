@@ -12,7 +12,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2
 export function rosterView(snapshot) {
   const list = snapshot.players.slice().sort((a, b) => a.number - b.number);
   return h("div", {},
-    h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Player Analytics"), h("p", {}, "Individual game stats and performance insights."))),
+    h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Player Analytics"), h("p", { class: "season-tag" }, "2026-27 Varsity"), h("p", {}, "Individual game stats and performance insights."))),
     list.length ? h("div", { class: "roster-grid" }, list.map(p => {
       const t = summary(gamesFor(snapshot, p.id)), pg = perGame(t), d = snapshot.defense.find(r => r.playerId === p.id);
       return h("a", { class: "roster-tile", href: `#/player/${encodeURIComponent(p.id)}` },
@@ -169,7 +169,7 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
   const per = value => gp ? one(value / gp) : "—";
   const stat = value => picked ? value : per(value); // one game shows totals; all games show per-game averages
-  const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", {}, "Combined stats for every player logged in each game."),
+  const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", { class: "season-tag" }, "2026-27 Varsity"), h("p", {}, "Combined stats for every player logged in each game."),
     h("div", { class: "tabs" },
       allGames.length ? h("select", { "aria-label": "Game", onchange: e => setKey(e.target.value) },
         h("option", { value: "" }, `All games (${allGames.length})`),
