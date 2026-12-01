@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T12:11:29.029Z",
+ "generatedAt": "2026-12-01T12:13:15.558Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -128,6 +128,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 0,
    "source": "film"
@@ -185,6 +187,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 0,
    "source": "film"
@@ -242,6 +246,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 0,
    "source": "film"
@@ -299,6 +305,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 0,
    "source": "film"
@@ -356,6 +364,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 0,
    "source": "film"
@@ -413,6 +423,8 @@
    "pf": 0,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 1,
    "quick": 0,
    "minutes": 6.8,
    "source": "film"
@@ -491,6 +503,8 @@
    "pf": 1,
    "ptouch": 0,
    "lb": 0,
+   "hf": 0,
+   "jb": 0,
    "quick": 0,
    "minutes": 1.4,
    "source": "film"
@@ -599,6 +613,8 @@
    "pf": 1,
    "ptouch": 3,
    "lb": 0,
+   "hf": 1,
+   "jb": 0,
    "quick": 1,
    "minutes": 38.2,
    "source": "film"
@@ -682,6 +698,8 @@
    "pf": 3,
    "ptouch": 2,
    "lb": 0,
+   "hf": 1,
+   "jb": 0,
    "quick": 0,
    "minutes": 37.6,
    "source": "film"
@@ -745,6 +763,8 @@
    "pf": 1,
    "ptouch": 0,
    "lb": 0,
+   "hf": 1,
+   "jb": 0,
    "quick": 0,
    "minutes": 17.9,
    "source": "film"
@@ -883,6 +903,8 @@
    "pf": 2,
    "ptouch": 4,
    "lb": 0,
+   "hf": 1,
+   "jb": 2,
    "quick": 1,
    "minutes": 37.1,
    "source": "film"
@@ -966,6 +988,8 @@
    "pf": 0,
    "ptouch": 1,
    "lb": 0,
+   "hf": 1,
+   "jb": 1,
    "quick": 0,
    "minutes": 31.5,
    "source": "film"
@@ -1054,6 +1078,8 @@
    "pf": 2,
    "ptouch": 1,
    "lb": 0,
+   "hf": 2,
+   "jb": 0,
    "quick": 0,
    "minutes": 20.6,
    "source": "film"
@@ -1186,12 +1212,18 @@
   "dlXOjV94G9g": {
    "opponent": "Leigh Longhorns",
    "date": "2026-11-19",
+   "vsDefense": {},
    "youtubeId": "dlXOjV94G9g",
    "plays": []
   },
   "haHEF7q3dQY": {
    "opponent": "Monta Vista Matadors",
    "date": "2026-11-24",
+   "vsDefense": {
+    "Not set": 2,
+    "Press": 26,
+    "Zone": 19
+   },
    "youtubeId": "haHEF7q3dQY",
    "plays": [
     {

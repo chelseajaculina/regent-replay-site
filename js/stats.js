@@ -9,11 +9,11 @@ export function totals(games) {
   const sum = key => games.reduce((a, g) => a + (g[key] || 0), 0);
   return { gp: games.length, pts: games.reduce((a, g) => a + points(g), 0), reb: sum("reb"), ast: sum("ast"), stl: sum("stl"), blk: sum("blk"),
     fgm: sum("fgm"), fga: sum("fga"), tpm: sum("tpm"), tpa: sum("tpa"), ftm: sum("ftm"), fta: sum("fta"),
-    pf: sum("pf"), tov: sum("tov"), oreb: sum("oreb"), dreb: sum("dreb"), defl: sum("deflections"), ptouch: sum("ptouch"), lb: sum("lb") };
+    pf: sum("pf"), tov: sum("tov"), oreb: sum("oreb"), dreb: sum("dreb"), defl: sum("deflections"), ptouch: sum("ptouch"), lb: sum("lb"), hf: sum("hf"), jb: sum("jb") };
 }
 // One game as the same shape totals() returns, so a game row and the season row share the columns below.
 export const lineOf = g => ({ pts: points(g), reb: g.reb || 0, ast: g.ast || 0, stl: g.stl || 0, blk: g.blk || 0, fgm: g.fgm, fga: g.fga, tpm: g.tpm, tpa: g.tpa, ftm: g.ftm, fta: g.fta,
-  pf: g.pf || 0, tov: g.tov || 0, oreb: g.oreb || 0, dreb: g.dreb || 0, defl: g.deflections || 0, ptouch: g.ptouch || 0, lb: g.lb || 0 });
+  pf: g.pf || 0, tov: g.tov || 0, oreb: g.oreb || 0, dreb: g.dreb || 0, defl: g.deflections || 0, ptouch: g.ptouch || 0, lb: g.lb || 0, hf: g.hf || 0, jb: g.jb || 0 });
 // Box score columns, in reading order: points, fouls, shooting, turnovers, rebounds, then hustle stats.
 export const boxColumns = [
   { key: "PTS", title: "Points", show: l => l.pts }, { key: "PF", title: "Personal fouls", show: l => l.pf },

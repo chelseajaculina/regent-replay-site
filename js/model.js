@@ -86,3 +86,17 @@ export function playStamp(snapshot, videoId, play) {
   const id = snapshot.playByPlay?.[videoId]?.youtubeId;
   return { text: clockTime(play.t), href: id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${Math.max(0, Math.floor(play.t) - 3)}s` : null };
 }
+
+// Our shot attempts against each defense the opponent played, summed over the given games (Man, Zone, Press, then untagged), skipping empty ones.
+export function defenseMix(snapshot, games) {
+  const counts = {};
+  for (const g of games) for (const [name, n] of Object.entries(snapshot.playByPlay?.[g.videoId]?.vsDefense || {})) counts[name] = (counts[name] || 0) + (n || 0);
+  const order = ["Man", "Zone", "Press", "Not set"];
+  return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
+    .map(([name, n]) => [name === "Not set" ? "Not tagged" : name, n]);
+}
+// Hustle plays across the given player rows, in a fixed order, skipping any that were never logged.
+export function hustleMix(rows) {
+  const sum = key => rows.reduce((a, r) => a + (r[key] || 0), 0);
+  return [["High fives", sum("hf")], ["Deflections", sum("deflections")], ["Loose balls", sum("lb")], ["Jump balls", sum("jb")], ["Paint touches", sum("ptouch")]].filter(([, n]) => n > 0);
+}

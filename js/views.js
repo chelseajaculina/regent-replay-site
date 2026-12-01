@@ -1,8 +1,9 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { clipLines, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
+import { clipLines, defenseMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { driveUrls } from "./clips.js";
+import { pie } from "./pie.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
 const shortDate = v => new Date(v + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -204,5 +205,10 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     mix.length ? h("ul", { class: "mix" }, mix.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar", style: `width:${Math.max(4, n / top * 100)}%` }), h("b", {}, n))))
       : h("p", { class: "muted" }, "No shot types logged yet."));
 
-  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), table, mixPanel);
+  const defensePanel = h("div", { class: "panel" }, h("h2", {}, "Defenses played against"), h("p", { class: "muted tiny" }, "Our shot attempts against each defense the opponent was playing."),
+    pie(defenseMix(snapshot, games), "Defenses played against"));
+  const hustlePanel = h("div", { class: "panel" }, h("h2", {}, "Hustle plays"), h("p", { class: "muted tiny" }, "High fives, deflections, loose balls, jump balls won and paint touches."),
+    pie(hustleMix(games.flatMap(g => g.rows)), "Hustle plays"));
+
+  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, mixPanel);
 }
