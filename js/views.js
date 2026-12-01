@@ -168,11 +168,18 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
   const per = value => gp ? one(value / gp) : "—";
   const stat = value => picked ? value : per(value); // one game shows totals; all games show per-game averages
+  // Final score under the dropdown, when one game is picked and its score was published.
+  const finalScore = g => {
+    const s = g && snapshot.playByPlay?.[g.videoId]?.score;
+    if (!s || (!s.us && !s.opp)) return null;
+    return h("p", { class: `final-score ${s.us > s.opp ? "win" : s.us < s.opp ? "loss" : ""}` }, h("b", {}, "Final"), ` Regent ${s.us}, ${g.opponent} ${s.opp} · ${s.us > s.opp ? "W" : s.us < s.opp ? "L" : "T"}`);
+  };
   const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", { class: "season-tag" }, "2026-27 Varsity"), h("p", {}, "Combined stats for every player logged in each game."),
     h("div", { class: "tabs" },
       allGames.length ? h("select", { "aria-label": "Game", onchange: e => setKey(e.target.value) },
         h("option", { value: "" }, `All games (${allGames.length})`),
-        allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null)));
+        allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null),
+    finalScore(picked)));
   if (!allGames.length) return h("div", {}, heading, h("p", { class: "empty" }, `No ${squad} games published yet.`));
 
   const tiles = h("div", { class: "panel" }, h("div", { class: "tiles team-tiles" },
