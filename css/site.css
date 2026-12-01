@@ -246,5 +246,20 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
 .report-list li b { display: block; } .report-list li span { color: var(--muted); font-size: .88rem; }
 .report-game { border-top: 1px solid var(--line); padding: 8px 0; } .report-game summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
 
-.final-score { margin: 8px 0 0; font-size: 1rem; } .final-score b { margin-right: 8px; text-transform: uppercase; letter-spacing: .05em; font-size: .75rem; }
-.final-score.win { color: #1b7a3d; } .final-score.loss { color: #b4331f; }
+
+/* Final score, drawn like the game-log scoreboard */
+.final-board { display: flex; align-items: center; justify-content: flex-start; gap: 22px; margin-top: 12px; }
+.board-side { display: grid; justify-items: center; line-height: 1; }
+.board-side b { font-size: clamp(2.8rem, 9vw, 4.6rem); font-weight: 900; letter-spacing: -.04em; color: var(--navy-deep, #0a1e39); }
+.board-side small { margin-top: 6px; font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.board-mid { font-size: .95rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* Coming-soon cover */
+.cover-card { text-align: center; padding: 56px 20px; }
+.cover-kicker { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cover-card h2 { margin: 8px 0; font-size: clamp(2rem, 7vw, 3.2rem); color: var(--navy-deep, #0a1e39); }
+
+/* Team Overview tiles: every tile the same size (6 across on a computer, 4 across on a phone) */
+.team-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.team-tiles div, .team-tiles div:nth-child(-n+5) { grid-column: auto !important; min-height: 78px; align-content: center; padding: 10px 4px !important; }
+@media (max-width: 860px) { .team-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; } .team-tiles b { font-size: 1.3rem; } .team-tiles span { font-size: .68rem; } }

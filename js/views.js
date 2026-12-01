@@ -160,6 +160,13 @@ export function clipModal(clip, close) {
   document.body.append(modal);
 }
 
+// Cover page for the Scouting tab until it is built.
+export function scoutingView() {
+  return h("div", { class: "cover" }, h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Scouting"), h("p", { class: "season-tag" }, "2026-27 Varsity"))),
+    h("div", { class: "panel cover-card" }, h("p", { class: "cover-kicker" }, "Regent Replay"), h("h2", {}, "Coming soon"),
+      h("p", { class: "muted" }, "Opponent scouting reports will live here.")));
+}
+
 export function teamView(snapshot, key = "", setKey = () => {}) {
   const squad = "Varsity"; // JV is not published on this site
   const allGames = teamGames(snapshot, squad);
@@ -172,7 +179,9 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const finalScore = g => {
     const s = g && snapshot.playByPlay?.[g.videoId]?.score;
     if (!s || (!s.us && !s.opp)) return null;
-    return h("p", { class: `final-score ${s.us > s.opp ? "win" : s.us < s.opp ? "loss" : ""}` }, h("b", {}, "Final"), ` Regent ${s.us}, ${g.opponent} ${s.opp} · ${s.us > s.opp ? "W" : s.us < s.opp ? "L" : "T"}`);
+    const side = (n, name, cls) => h("div", { class: `board-side ${cls}` }, h("b", {}, n), h("small", {}, name));
+    return h("div", { class: "final-board", "aria-label": `Final score: ${g.opponent} ${s.opp}, Regent ${s.us}` },
+      side(s.opp, g.opponent, s.opp > s.us ? "lead" : ""), h("span", { class: "board-mid" }, "Final"), side(s.us, "Regent", s.us > s.opp ? "lead" : ""));
   };
   const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", { class: "season-tag" }, "2026-27 Varsity"), h("p", {}, "Combined stats for every player logged in each game."),
     h("div", { class: "tabs" },

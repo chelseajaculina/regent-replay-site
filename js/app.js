@@ -1,5 +1,5 @@
 import { h } from "./dom.js";
-import { clipModal, profileView, rosterView, teamView } from "./views.js";
+import { clipModal, profileView, rosterView, scoutingView, teamView } from "./views.js";
 
 const app = document.getElementById("app");
 let snapshot = null, clips = [], gameId = "", lastPlayer = "", teamGame = "", ui = { tab: "Overview", pbpAll: false };
@@ -23,9 +23,9 @@ function render(event) {
   if (!snapshot) return;
   if (event?.type === "hashchange") window.scrollTo(0, 0);
   const match = location.hash.match(/^#\/player\/([^/]+)(?:\/game\/([^/]+))?$/);
-  const page = match || location.hash === "#/players" ? "players" : "team"; // Team Overview is the landing page; "#/" and "#/team" both open it
+  const page = match || location.hash === "#/players" ? "players" : location.hash === "#/scouting" ? "scouting" : "team"; // Team Overview is the landing page; "#/" and "#/team" both open it
   document.querySelectorAll(".sidebar nav a, .mobile-nav a").forEach(a => {
-    if (a.getAttribute("href") === (page === "team" ? "#/team" : "#/players")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.getAttribute("href") === (page === "team" ? "#/team" : page === "scouting" ? "#/scouting" : "#/players")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (match) {
     const id = decodeURIComponent(match[1]);
@@ -34,6 +34,9 @@ function render(event) {
     if (fresh) ui = { tab: "Overview", pbpAll: false };
     const uiState = { ...ui, set: patch => { ui = { ...ui, ...patch }; render(); } };
     app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; ui = { ...ui, clipGame: undefined }; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), uiState));
+  } else if (page === "scouting") {
+    lastPlayer = "";
+    app.replaceChildren(scoutingView());
   } else if (page === "team") {
     lastPlayer = "";
     app.replaceChildren(teamView(snapshot, teamGame, value => { teamGame = value; render(); }));
