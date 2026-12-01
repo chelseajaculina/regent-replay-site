@@ -227,3 +227,8 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
   .roster-stats b { font-size: 1.05rem; }
   .roster-stats em { font-size: .75rem; max-width: 70px; text-align: right; }
 }
+
+/* Clips tab: the player's play-by-play, line by line */
+.clip-game + .clip-game { margin-top: 14px; }
+.clip-game-title { margin: 12px 0 2px; font-size: 1rem; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+.pbp .no-clip { color: var(--muted); font-size: .78rem; font-style: italic; white-space: nowrap; }

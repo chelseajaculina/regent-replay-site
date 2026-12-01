@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
+import { clipLines, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { driveUrls } from "./clips.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
@@ -112,16 +112,20 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   };
 
   const clipsTab = () => {
-    const mine = clips.filter(c => c.driveId && c.playerIds.includes(player.id));
-    const type = ui.clipType || "", game = ui.clipGame ?? (selected?.videoId || "");
-    const shown = mine.filter(c => (!type || c.type === type) && (!game || c.videoId === game));
+    const game = ui.clipGame ?? (selected?.videoId || ""), only = !!ui.clipsOnly;
     const videos = [...new Map(all.map(g => [g.videoId, g])).values()];
-    return h("div", { class: "panel" }, h("h2", {}, `${type === "OFF" ? "Offensive" : type === "DEF" ? "Defensive" : "All"} clips (${shown.length})`),
+    const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, only });
+    const line = p => h("li", {}, h("b", {}, p.label), h("span", {}, p.text),
+      p.clip ? h("button", { class: "text-button", onclick: () => openClip({ ...p.clip, description: p.text }) }, "▶ Clip") : h("span", { class: "no-clip" }, "No clip"));
+    return h("div", { class: "panel" }, h("h2", {}, `Play by play (${plays} play${plays === 1 ? "" : "s"} · ${withClips} with clips)`),
       h("div", { class: "filters" },
-        h("label", {}, h("b", {}, "Type"), h("select", { onchange: e => set({ clipType: e.target.value }) }, [["", "All"], ["OFF", "Offense"], ["DEF", "Defense"]].map(([v, l]) => h("option", { value: v, selected: v === type }, l)))),
-        h("label", {}, h("b", {}, "Game"), h("select", { onchange: e => set({ clipGame: e.target.value }) }, h("option", { value: "" }, "All games"), videos.map(g => h("option", { value: g.videoId, selected: g.videoId === game }, `vs ${g.opponent} · ${shortDate(g.date)}`))))),
-      shown.length ? h("ul", { class: "clip-list" }, shown.map(k => h("li", {}, h("button", { onclick: () => openClip(k) }, `▶ ${k.description} · ${mmss(k.start)}`))))
-        : h("p", { class: "muted" }, `No clips mention #${player.number} ${player.name} yet. Film Room annotations that include "#${player.number} ${player.name.split(/\s+/).pop()}" (from the roster) show up here.`));
+        h("label", {}, h("b", {}, "Game"), h("select", { "aria-label": "Game", onchange: e => set({ clipGame: e.target.value }) }, h("option", { value: "" }, "All games"), videos.map(g => h("option", { value: g.videoId, selected: g.videoId === game }, `vs ${g.opponent} · ${shortDate(g.date)}`)))),
+        h("div", { class: "tabs", role: "group", "aria-label": "Plays to show" },
+          h("button", { "aria-pressed": String(!only), onclick: () => set({ clipsOnly: false }) }, "All plays"),
+          h("button", { "aria-pressed": String(only), onclick: () => set({ clipsOnly: true }) }, "Only plays with clips"))),
+      sections.map(sec => h("div", { class: "clip-game" }, h("h3", { class: "clip-game-title" }, `vs ${sec.game.opponent} · ${shortDate(sec.game.date)}`),
+        sec.groups.length ? sec.groups.map(gr => h("div", {}, h("h4", { class: "pbp-period" }, gr.period ? `Quarter ${gr.period}` : "Quarter not set"), h("ul", { class: "pbp" }, gr.plays.map(line))))
+          : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : only ? "No clips for this player in this game yet." : "No plays involve this player in this game."))));
   };
 
   const trends = () => {

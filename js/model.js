@@ -57,3 +57,20 @@ export function offenseMix(games) {
   for (const g of games) for (const row of g.rows) for (const [name, n] of Object.entries(row.offense || {})) counts[name] = (counts[name] || 0) + (n || 0);
   return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
 }
+
+// The Clips tab: a player's plays, line by line, game by game (newest game first), each with its clip when one has been uploaded and linked.
+// `game` limits it to one video id; `only` keeps just the plays that have a clip.
+export function clipLines(snapshot, clips, playerId, games, { game = "", only = false } = {}) {
+  const clipFor = noteId => clips.find(k => k.id === noteId && k.driveId) || null;
+  const videos = [...new Map(games.map(g => [g.videoId, g])).values()].sort((a, b) => b.date.localeCompare(a.date) || a.opponent.localeCompare(b.opponent));
+  const sections = videos.filter(g => !game || g.videoId === game).map(g => {
+    const published = Boolean(snapshot.playByPlay?.[g.videoId]);
+    const groups = playsFor(snapshot, g.videoId, playerId)
+      .map(group => ({ period: group.period, plays: group.plays.map(p => ({ ...p, clip: clipFor(p.noteId) })).filter(p => !only || p.clip) }))
+      .filter(group => group.plays.length);
+    return { game: g, published, groups };
+  });
+  const plays = sections.reduce((n, sec) => n + sec.groups.reduce((m, gr) => m + gr.plays.length, 0), 0);
+  const withClips = sections.reduce((n, sec) => n + sec.groups.reduce((m, gr) => m + gr.plays.filter(p => p.clip).length, 0), 0);
+  return { sections, plays, withClips };
+}
