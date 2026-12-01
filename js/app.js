@@ -49,3 +49,4 @@ load();
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const showOffline = () => { const el = document.getElementById("updated"); if (el) el.classList.toggle("offline", !navigator.onLine); };
 addEventListener("online", showOffline); addEventListener("offline", showOffline); showOffline();
+if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("standalone");

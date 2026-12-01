@@ -139,3 +139,7 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 .mobile-nav { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
 .status.offline::after { content: " · offline, showing saved stats"; color: #e9b65c; }
 @media (display-mode: standalone) { .back, a { -webkit-user-select: none; user-select: none; } }
+
+/* Installed on a phone: iOS draws a translucent, blurred status bar over the top of the page. Push the banner below that fade so "Regent Replay" stays sharp. */
+.standalone .topbar { padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: 12px; min-height: calc(72px + env(safe-area-inset-top, 0px)); }
+.standalone .topbar .brand { font-size: 1.3rem; }
