@@ -59,14 +59,14 @@ export function offenseMix(games) {
 }
 
 // The Clips tab: a player's plays, line by line, game by game (newest game first), each with its clip when one has been uploaded and linked.
-// `game` limits it to one video id; `only` keeps just the plays that have a clip.
-export function clipLines(snapshot, clips, playerId, games, { game = "", only = false } = {}) {
+// `game` limits it to one video id; `side` ("OFF" or "DEF") keeps just offensive or defensive plays.
+export function clipLines(snapshot, clips, playerId, games, { game = "", side = "" } = {}) {
   const clipFor = noteId => clips.find(k => k.id === noteId && k.driveId) || null;
   const videos = [...new Map(games.map(g => [g.videoId, g])).values()].sort((a, b) => b.date.localeCompare(a.date) || a.opponent.localeCompare(b.opponent));
   const sections = videos.filter(g => !game || g.videoId === game).map(g => {
     const published = Boolean(snapshot.playByPlay?.[g.videoId]);
     const groups = playsFor(snapshot, g.videoId, playerId)
-      .map(group => ({ period: group.period, plays: group.plays.map(p => ({ ...p, clip: clipFor(p.noteId) })).filter(p => !only || p.clip) }))
+      .map(group => ({ period: group.period, plays: group.plays.map(p => ({ ...p, clip: clipFor(p.noteId) })).filter(p => !side || p.side === side) }))
       .filter(group => group.plays.length);
     return { game: g, published, groups };
   });

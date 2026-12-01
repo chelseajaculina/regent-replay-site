@@ -94,10 +94,10 @@ test("a game with no film-only fields shows zeros, not blanks", () => {
 });
 
 import { clipLines } from "../js/model.js";
-test("clipLines lists a player's plays game by game (newest first), with clips attached, and can keep only plays with clips", () => {
+test("clipLines lists a player's plays game by game (newest first), with clips attached, and can keep only offensive or defensive plays", () => {
   const snap = { playByPlay: {
-    a: { opponent: "A", date: "2026-11-01", plays: [{ id: 1, period: 1, label: "2PT made", text: "x", playerIds: ["p"], noteId: 11 }, { id: 2, period: 1, label: "Steal", text: "y", playerIds: ["q"], noteId: 12 }] },
-    b: { opponent: "B", date: "2026-11-09", plays: [{ id: 3, period: 2, label: "TO", text: "z", playerIds: ["p"], noteId: 13 }, { id: 4, period: 2, label: "FT made", text: "w", playerIds: ["p"], noteId: null }] },
+    a: { opponent: "A", date: "2026-11-01", plays: [{ id: 1, period: 1, label: "2PT made", text: "x", playerIds: ["p"], side: "OFF", noteId: 11 }, { id: 2, period: 1, label: "Steal", text: "y", playerIds: ["q"], side: "DEF", noteId: 12 }] },
+    b: { opponent: "B", date: "2026-11-09", plays: [{ id: 3, period: 2, label: "TO", text: "z", playerIds: ["p"], side: "OFF", noteId: 13 }, { id: 4, period: 2, label: "Def. rebound", text: "w", playerIds: ["p"], side: "DEF", noteId: null }] },
   } };
   const clips = [{ id: 13, driveId: "D13" }, { id: 11 }];                       // only 13 is uploaded and linked
   const games = [{ videoId: "a", opponent: "A", date: "2026-11-01" }, { videoId: "b", opponent: "B", date: "2026-11-09" }, { videoId: "c", opponent: "C", date: "2026-11-20" }];
@@ -106,8 +106,9 @@ test("clipLines lists a player's plays game by game (newest first), with clips a
   assert.equal(all.sections[0].published, false);                                      // game c has no play-by-play
   assert.deepEqual(all.sections[1].groups[0].plays.map(p => [p.id, Boolean(p.clip)]), [[3, true], [4, false]]);
   assert.deepEqual([all.plays, all.withClips], [3, 1]);                                // plays involving "p": ids 1, 3, 4; one has a clip
-  const only = clipLines(snap, clips, "p", games, { only: true });
-  assert.deepEqual([only.plays, only.withClips], [1, 1]);
+  const off = clipLines(snap, clips, "p", games, { side: "OFF" }), def = clipLines(snap, clips, "p", games, { side: "DEF" });
+  assert.deepEqual([off.plays, off.withClips], [2, 1]);
+  assert.deepEqual([def.plays, def.withClips], [1, 0]);
   const one = clipLines(snap, clips, "p", games, { game: "a" });
   assert.deepEqual(one.sections.map(s => s.game.videoId), ["a"]);
   assert.deepEqual(clipLines({}, [], "p", games).plays, 0);                            // no published play-by-play at all

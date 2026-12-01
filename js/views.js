@@ -113,20 +113,19 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   };
 
   const clipsTab = () => {
-    const game = ui.clipGame ?? (selected?.videoId || ""), only = !!ui.clipsOnly;
+    const game = ui.clipGame ?? (selected?.videoId || ""), side = ui.clipSide || "";
     const videos = [...new Map(all.map(g => [g.videoId, g])).values()];
-    const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, only });
+    const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, side });
     const line = (sec, p) => h("li", {}, h("b", {}, stampEl(snapshot, sec.game.videoId, p), p.label), h("span", {}, p.text),
       p.clip ? h("button", { class: "text-button", onclick: () => openClip({ ...p.clip, description: p.text }) }, "▶ Clip") : h("span", { class: "no-clip" }, "No clip"));
     return h("div", { class: "panel" }, h("h2", {}, `Play by play (${plays} play${plays === 1 ? "" : "s"} · ${withClips} with clips)`),
       h("div", { class: "filters" },
         h("label", {}, h("b", {}, "Game"), h("select", { "aria-label": "Game", onchange: e => set({ clipGame: e.target.value }) }, h("option", { value: "" }, "All games"), videos.map(g => h("option", { value: g.videoId, selected: g.videoId === game }, `vs ${g.opponent} · ${shortDate(g.date)}`)))),
         h("div", { class: "tabs", role: "group", "aria-label": "Plays to show" },
-          h("button", { "aria-pressed": String(!only), onclick: () => set({ clipsOnly: false }) }, "All plays"),
-          h("button", { "aria-pressed": String(only), onclick: () => set({ clipsOnly: true }) }, "Only plays with clips"))),
+          [["", "All plays"], ["OFF", "Offense"], ["DEF", "Defense"]].map(([value, text]) => h("button", { "aria-pressed": String(side === value), onclick: () => set({ clipSide: value }) }, text)))),
       sections.map(sec => h("div", { class: "clip-game" }, h("h3", { class: "clip-game-title" }, `vs ${sec.game.opponent} · ${shortDate(sec.game.date)}`),
         sec.groups.length ? sec.groups.map(gr => h("div", {}, h("h4", { class: "pbp-period" }, gr.period ? `Quarter ${gr.period}` : "Quarter not set"), h("ul", { class: "pbp" }, gr.plays.map(p => line(sec, p)))))
-          : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : only ? "No clips for this player in this game yet." : "No plays involve this player in this game."))));
+          : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : side ? `No ${side === "OFF" ? "offensive" : "defensive"} plays for this player in this game.` : "No plays involve this player in this game."))));
   };
 
   const trends = () => {
