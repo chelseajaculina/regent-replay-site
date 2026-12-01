@@ -87,13 +87,16 @@ export function playStamp(snapshot, videoId, play) {
   return { text: clockTime(play.t), href: id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${Math.max(0, Math.floor(play.t) - 3)}s` : null };
 }
 
-// Our shot attempts against each defense the opponent played, summed over the given games (Man, Zone, Press, then untagged), skipping empty ones.
+// Our shot attempts against each defense the opponent played, summed over the given games (Man, Zone, Press), skipping empty ones.
+// Shots taken before any defense was tagged ("Not set") count as Zone.
 export function defenseMix(snapshot, games) {
   const counts = {};
-  for (const g of games) for (const [name, n] of Object.entries(snapshot.playByPlay?.[g.videoId]?.vsDefense || {})) counts[name] = (counts[name] || 0) + (n || 0);
-  const order = ["Man", "Zone", "Press", "Not set"];
-  return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
-    .map(([name, n]) => [name === "Not set" ? "Not tagged" : name, n]);
+  for (const g of games) for (const [name, n] of Object.entries(snapshot.playByPlay?.[g.videoId]?.vsDefense || {})) {
+    const key = name === "Not set" ? "Zone" : name;
+    counts[key] = (counts[key] || 0) + (n || 0);
+  }
+  const order = ["Man", "Zone", "Press"];
+  return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
 }
 // Hustle plays across the given player rows, in a fixed order. Plays with a zero count are kept so the pie's legend always lists all five.
 export function hustleMix(rows) {
