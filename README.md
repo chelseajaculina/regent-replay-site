@@ -4,10 +4,10 @@ Static, read-only page for players and parents. No server, no build step. Data l
 
 ## Update the site (each time you have new data)
 In the Film Room folder (`regent-replay`):
-1. `npm run publish-site` — writes `data/analytics.json` and `data/clips.json` here and cuts each player's clips into `regent-replay/site-clips/`. Clips from a game with no saved local copy are listed as skipped (clip a play from that game in Film Room once, then re-run).
-2. Upload the `site-clips/` files to your Google Drive clips folder (shared **Anyone with the link → Viewer**). Keep the file names (`<id>.mp4`).
-3. Link the clips: get the Drive folder listing as JSON `[{"name":"12.mp4","id":"<drive file id>"}, …]` (ask Claude to list the folder with the Drive connector), save it as `listing.json`, then run `npm run map-drive-clips listing.json`.
-4. In this folder: `git add -A && git commit -m "Update stats" && git push`.
+1. `npm run publish-site` — publishes the stats (players, game logs, play-by-play) into this repo's `data/analytics.json`. It does not touch clips.
+2. In this folder: `git add -A && git commit -m "Update stats" && git push`.
+
+**Clips are a separate, optional step** (only when you want clips on the site): in the Film Room folder run `npm run publish-clips` (cuts the clips and lists them), then `npm run upload-clips` (uploads them to Google Drive, one folder per game, and links them), then commit and push this folder. See the Film Room README, "Uploading clips to Google Drive".
 
 Coach notes are never published.
 
