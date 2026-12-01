@@ -63,7 +63,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
     const cell = (...v) => v.map(x => h("td", {}, x));
     const snap = h("div", { class: "panel" }, h("h2", {}, "Season snapshot"), h("ul", { class: "kv" },
       kv("PTS / Game", per(t.pts)), kv("REB / Game", per(t.reb)), kv("AST / Game", per(t.ast)), kv("BLK / Game", per(t.blk)), kv("3PT%", percent(t.tpm, t.tpa) + "%"),
-      kv("Paint touches / Game", per(sumOf("ptouch"))), kv("7-sec scores / Game", per(sumOf("quick")))), h("p", { class: "muted tiny" }, `${gp} game${gp === 1 ? "" : "s"} logged`));
+      kv("Paint touches / Game", per(sumOf("ptouch"))), kv("Loose balls / Game", per(sumOf("lb"))), kv("7-sec scores / Game", per(sumOf("quick")))), h("p", { class: "muted tiny" }, `${gp} game${gp === 1 ? "" : "s"} logged`));
     const log = h("div", { class: "panel" }, h("h2", {}, selected ? `vs ${selected.opponent} · ${shortDate(selected.date)}` : `All games (${all.length})`), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
       h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
       h("tbody", {}, all.map(g => h("tr", {}, h("td", {}, h("button", { class: "text-button", onclick: () => setGame(g.id) }, `vs ${g.opponent} · ${shortDate(g.date)}`)),
@@ -90,7 +90,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   const offense = () => {
     const efg = effectiveFg(t);
     const summaryPanel = h("div", { class: "panel" }, h("h2", {}, "Offensive summary"), h("ul", { class: "kv" },
-      kv("Points", t.pts), kv("FG", pct(t.fgm, t.fga)), kv("3PT", pct(t.tpm, t.tpa)), kv("FT", pct(t.ftm, t.fta)), kv("eFG%", one(efg) + "%"), kv("Paint touches", sumOf("ptouch")), kv("Scored in 7 sec or less", sumOf("quick"))));
+      kv("Points", t.pts), kv("FG", pct(t.fgm, t.fga)), kv("3PT", pct(t.tpm, t.tpa)), kv("FT", pct(t.ftm, t.fta)), kv("eFG%", one(efg) + "%"), kv("Paint touches", sumOf("ptouch")), kv("Loose balls", sumOf("lb")), kv("Scored in 7 sec or less", sumOf("quick"))));
     const actions = Object.entries(sumMap(rows, "offense"));
     return h("div", { class: "three" }, summaryPanel, chart("Shot chart (offense)"),
       h("div", { class: "panel" }, h("h2", {}, "Offensive actions"), actions.length ? bars(actions) : h("p", { class: "muted" }, "No offensive actions logged yet.")));
