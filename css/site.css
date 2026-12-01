@@ -214,3 +214,16 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
   .leaders li { padding: 9px 0; font-size: .95rem; }
   .mix li { font-size: .85rem; }
 }
+
+/* Phone roster: one player per row (avatar, name, stats), big tap target, no cramped two-column tiles */
+@media (max-width: 560px) {
+  .roster-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .roster-tile { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "av name stats" "av sub stats" "av extra extra"; justify-items: start; align-items: center; column-gap: 12px; row-gap: 1px; padding: 10px 12px; text-align: left; min-height: 64px; }
+  .roster-tile .avatar { grid-area: av; width: 48px; height: 48px; font-size: .95rem; }
+  .roster-tile strong { grid-area: name; font-size: 1rem; }
+  .roster-tile > small:nth-of-type(1) { grid-area: sub; }
+  .roster-tile > small:nth-of-type(2) { grid-area: extra; }
+  .roster-stats { grid-area: stats; margin: 0; gap: 10px; justify-self: end; text-align: center; }
+  .roster-stats b { font-size: 1.05rem; }
+  .roster-stats em { font-size: .75rem; max-width: 70px; text-align: right; }
+}
