@@ -95,8 +95,8 @@ export function defenseMix(snapshot, games) {
   return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
     .map(([name, n]) => [name === "Not set" ? "Not tagged" : name, n]);
 }
-// Hustle plays across the given player rows, in a fixed order, skipping any that were never logged.
+// Hustle plays across the given player rows, in a fixed order. Plays with a zero count are kept so the pie's legend always lists all five.
 export function hustleMix(rows) {
   const sum = key => rows.reduce((a, r) => a + (r[key] || 0), 0);
-  return [["High fives", sum("hf")], ["Deflections", sum("deflections")], ["Loose balls", sum("lb")], ["Jump balls", sum("jb")], ["Paint touches", sum("ptouch")]].filter(([, n]) => n > 0);
+  return [["High fives", sum("hf")], ["Deflections", sum("deflections")], ["Loose balls", sum("lb")], ["Jump balls", sum("jb")], ["Paint touches", sum("ptouch")]];
 }
