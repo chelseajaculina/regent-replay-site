@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { points, percent, effectiveFg, totals, perGame } from "../js/stats.js";
+import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
 import { playerRows, summary } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
@@ -79,4 +79,16 @@ test("leaders can be narrowed to one game", () => {
   assert.deepEqual(leaders(snap, "Varsity", "pts", 3, "v2").map(r => r.player.id), ["b", "a"]);
   assert.equal(leaders(snap, "Varsity", "pts", 3, "v2")[0].avg, 13);
   assert.deepEqual(leaders(snap, "Varsity", "pts", 3, "nope"), []);
+});
+
+test("box score columns are in the requested order and a game row matches the season row", () => {
+  assert.deepEqual(boxColumns.map(c => c.key), ["PTS", "PF", "FG", "3PT", "FT", "TO", "ORB", "DRB", "REB", "AST", "STL", "BLK", "DEFL", "PAINT"]);
+  const game = { id: "1", fgm: 3, fga: 6, tpm: 1, tpa: 2, ftm: 2, fta: 2, reb: 5, ast: 2, stl: 1, blk: 0, pf: 3, tov: 2, oreb: 2, dreb: 3, deflections: 4, ptouch: 6 };
+  const row = boxColumns.map(c => c.show(lineOf(game)));
+  assert.deepEqual(row, [9, 3, "3-6", "1-2", "2-2", 2, 2, 3, 5, 2, 1, 0, 4, 6]);
+  assert.deepEqual(boxColumns.map(c => c.show(totals([game, game]))), [18, 6, "6-12", "2-4", "4-4", 4, 4, 6, 10, 4, 2, 0, 8, 12]);
+});
+test("a game with no film-only fields shows zeros, not blanks", () => {
+  const row = boxColumns.map(c => c.show(lineOf({ fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0 })));
+  assert.deepEqual(row, [0, 0, "0-0", "0-0", "0-0", 0, 0, 0, 0, 0, 0, 0, 0, 0]);
 });

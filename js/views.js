@@ -1,6 +1,6 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
-import { average, effectiveFg, one, percent, perGame, points } from "./stats.js";
+import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
 import { gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { clipsForPlayer, driveUrls } from "./clips.js";
 
@@ -42,11 +42,11 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
     : [tile("GP", t.gp), tile("PPG", one(pg.pts)), tile("RPG", one(pg.reb)), tile("APG", one(pg.ast)), tile("SPG", one(t.stl / t.gp)), tile("BPG", one(t.blk / t.gp)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("Paint touches/G", one(rows.reduce((n, g) => n + (g.ptouch ?? 0), 0) / t.gp)), tile("Scored ≤7s", rows.reduce((n, g) => n + (g.quick ?? 0), 0))];
 
   const cell = (...v) => v.map(x => h("td", {}, x));
-  const table = h("div", { class: "table-scroll" }, h("table", {},
-    h("thead", {}, h("tr", {}, ["Game", "PTS", "REB", "AST", "STL", "BLK", "FG", "3P", "FT"].map(x => h("th", {}, x)))),
+  const table = h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
+    h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
     h("tbody", {}, all.map(g => h("tr", {}, h("td", {}, h("button", { class: "text-button", onclick: () => setGame(g.id) }, `vs ${g.opponent} · ${shortDate(g.date)}`)),
-      cell(points(g), g.reb, g.ast, g.stl, g.blk, `${g.fgm}-${g.fga}`, `${g.tpm}-${g.tpa}`, `${g.ftm}-${g.fta}`)))),
-    h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), (() => { const s = summary(all); return cell(s.pts, s.reb, s.ast, s.stl, s.blk, `${s.fgm}-${s.fga}`, `${s.tpm}-${s.tpa}`, `${s.ftm}-${s.fta}`); })()))));
+      cell(...boxColumns.map(c => c.show(lineOf(g))))))),
+    h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), cell(...boxColumns.map(c => c.show(summary(all))))))));
 
   const shots = shotsOf(rows);
   const made = shots.filter(s => s.made).length;

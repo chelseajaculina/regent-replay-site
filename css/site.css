@@ -161,3 +161,10 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 @media (max-width: 860px) { .topbar { gap: 10px; } .topbar .logo svg { height: 38px; } .topbar .brand { font-size: 1.05rem; } }
 .standalone .topbar .logo svg { height: 40px; }
 .standalone .topbar .brand { font-size: 1.15rem; }
+
+/* Full box score: compact columns, game name stays put while you scroll sideways */
+.box-wide { font-size: .8rem; }
+.box-wide th, .box-wide td { padding: 7px 8px; text-align: center; }
+.box-wide th:first-child, .box-wide td:first-child { text-align: left; position: sticky; left: 0; background: var(--paper); z-index: 1; white-space: nowrap; }
+.box-wide thead th:first-child { background: #eaf0f6; }
+.box-wide tfoot td { background: #f3f6fa; }
