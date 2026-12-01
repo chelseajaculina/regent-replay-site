@@ -44,3 +44,8 @@ function render(event) {
 if (!location.hash || location.hash === "#/" || location.hash === "#") history.replaceState(null, "", "#/team"); // the home page is Team Overview
 addEventListener("hashchange", render);
 load();
+
+// Make it installable and usable offline (needs https, or localhost for testing).
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+const showOffline = () => { const el = document.getElementById("updated"); if (el) el.classList.toggle("offline", !navigator.onLine); };
+addEventListener("online", showOffline); addEventListener("offline", showOffline); showOffline();

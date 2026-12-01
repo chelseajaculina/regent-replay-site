@@ -16,3 +16,13 @@ Push this repo to GitHub, then Settings → Pages → Deploy from branch `main`,
 
 ## Preview locally
 `npm run serve` then open http://localhost:8099. Tests: `npm test`.
+
+## Installing it as an app
+The site is a PWA: after it is on GitHub Pages (https), people can install it.
+- **iPhone:** open it in Safari → Share → **Add to Home Screen**.
+- **Android:** Chrome → menu → **Install app**.
+- **Computer:** the install icon in Chrome's address bar.
+
+It opens full-screen, and works offline: the app files and the last published stats are saved on the device. New stats appear the next time someone opens it with a connection.
+
+When you change the site's files: add any new file to `FILES` in `sw.js`, and bump `VERSION` there so phones drop the old copy. Publishing new data only (`npm run publish-site`) needs nothing extra. Icons are in `icons/` (the home-screen icon is a navy "RR" over a half court).

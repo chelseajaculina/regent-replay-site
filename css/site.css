@@ -130,3 +130,12 @@ main > div { min-width: 0; display: grid; gap: 14px; }
 .mobile-nav a { padding: 8px 18px; border-radius: 7px; font-weight: 650; font-size: .85rem; color: var(--ink); text-decoration: none; background: #f1f5f8; }
 .mobile-nav a[aria-current="page"] { background: var(--navy); color: white; }
 @media (max-width: 860px) { .mobile-nav { padding: 8px 16px; } .mobile-nav a { flex: 1; text-align: center; padding: 10px 8px; } }
+
+/* Installed-app polish: fill the screen under the notch / home bar, no pull-to-refresh bounce, no text-size jumps */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.topbar { padding-top: max(11px, env(safe-area-inset-top)); padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
+.mobile-nav { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.status.offline::after { content: " · offline, showing saved stats"; color: #e9b65c; }
+@media (display-mode: standalone) { .back, a { -webkit-user-select: none; user-select: none; } }
