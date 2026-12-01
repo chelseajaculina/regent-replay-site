@@ -38,8 +38,8 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
     h("option", { value: "" }, `All games (${all.length})`),
     all.map(g => h("option", { value: g.id, selected: g.id === gameId }, `vs ${g.opponent} · ${shortDate(g.date)}`)));
   const tiles = selected
-    ? [tile("PTS", points(selected)), tile("REB", selected.reb), tile("AST", selected.ast), tile("STL", selected.stl), tile("BLK", selected.blk), tile("FG%", percent(selected.fgm, selected.fga) + "%"), tile("3P%", percent(selected.tpm, selected.tpa) + "%"), tile("eFG%", one(effectiveFg(selected)) + "%")]
-    : [tile("GP", t.gp), tile("PPG", one(pg.pts)), tile("RPG", one(pg.reb)), tile("APG", one(pg.ast)), tile("SPG", one(t.stl / t.gp)), tile("BPG", one(t.blk / t.gp)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%")];
+    ? [tile("PTS", points(selected)), tile("REB", selected.reb), tile("AST", selected.ast), tile("STL", selected.stl), tile("BLK", selected.blk), tile("FG%", percent(selected.fgm, selected.fga) + "%"), tile("3P%", percent(selected.tpm, selected.tpa) + "%"), tile("eFG%", one(effectiveFg(selected)) + "%"), tile("Paint touches", selected.ptouch ?? 0), tile("Scored ≤7s", selected.quick ?? 0)]
+    : [tile("GP", t.gp), tile("PPG", one(pg.pts)), tile("RPG", one(pg.reb)), tile("APG", one(pg.ast)), tile("SPG", one(t.stl / t.gp)), tile("BPG", one(t.blk / t.gp)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("Paint touches/G", one(rows.reduce((n, g) => n + (g.ptouch ?? 0), 0) / t.gp)), tile("Scored ≤7s", rows.reduce((n, g) => n + (g.quick ?? 0), 0))];
 
   const cell = (...v) => v.map(x => h("td", {}, x));
   const table = h("div", { class: "table-scroll" }, h("table", {},
