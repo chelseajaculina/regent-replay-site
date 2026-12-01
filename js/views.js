@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { clipLines, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
+import { clipLines, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { driveUrls } from "./clips.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
@@ -82,7 +82,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
         h("button", { "aria-pressed": String(!ui.pbpAll), onclick: () => set({ pbpAll: false }) }, `#${player.number} ${player.name.split(/\s+/).pop()}`),
         h("button", { "aria-pressed": String(!!ui.pbpAll), onclick: () => set({ pbpAll: true }) }, "All plays")),
       groups.length ? groups.map(g => h("div", {}, h("h3", { class: "pbp-period" }, g.period ? `Quarter ${g.period}` : "Quarter not set"),
-        h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, p.label), h("span", {}, p.text),
+        h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, stampEl(snapshot, selected.videoId, p), p.label), h("span", {}, p.text),
           clipFor(p.noteId) ? h("button", { class: "text-button", onclick: () => openClip({ ...clipFor(p.noteId), description: p.text }) }, "▶ Clip") : null)))))
         : h("p", { class: "empty" }, snapshot.playByPlay?.[selected.videoId] ? "No plays involve this player in this game." : "No play-by-play was published for this game."));
   };
@@ -115,7 +115,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
     const game = ui.clipGame ?? (selected?.videoId || ""), only = !!ui.clipsOnly;
     const videos = [...new Map(all.map(g => [g.videoId, g])).values()];
     const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, only });
-    const line = p => h("li", {}, h("b", {}, p.label), h("span", {}, p.text),
+    const line = (sec, p) => h("li", {}, h("b", {}, stampEl(snapshot, sec.game.videoId, p), p.label), h("span", {}, p.text),
       p.clip ? h("button", { class: "text-button", onclick: () => openClip({ ...p.clip, description: p.text }) }, "▶ Clip") : h("span", { class: "no-clip" }, "No clip"));
     return h("div", { class: "panel" }, h("h2", {}, `Play by play (${plays} play${plays === 1 ? "" : "s"} · ${withClips} with clips)`),
       h("div", { class: "filters" },
@@ -124,7 +124,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
           h("button", { "aria-pressed": String(!only), onclick: () => set({ clipsOnly: false }) }, "All plays"),
           h("button", { "aria-pressed": String(only), onclick: () => set({ clipsOnly: true }) }, "Only plays with clips"))),
       sections.map(sec => h("div", { class: "clip-game" }, h("h3", { class: "clip-game-title" }, `vs ${sec.game.opponent} · ${shortDate(sec.game.date)}`),
-        sec.groups.length ? sec.groups.map(gr => h("div", {}, h("h4", { class: "pbp-period" }, gr.period ? `Quarter ${gr.period}` : "Quarter not set"), h("ul", { class: "pbp" }, gr.plays.map(line))))
+        sec.groups.length ? sec.groups.map(gr => h("div", {}, h("h4", { class: "pbp-period" }, gr.period ? `Quarter ${gr.period}` : "Quarter not set"), h("ul", { class: "pbp" }, gr.plays.map(p => line(sec, p)))))
           : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : only ? "No clips for this player in this game yet." : "No plays involve this player in this game."))));
   };
 
@@ -139,6 +139,13 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   const body = { Overview: overview, Offense: offense, Defense: defense, Clips: clipsTab, Trends: trends, Notes: notes }[tabName]();
   return h("div", {}, back, head, tabs, body);
 }
+
+// The play's video time, linked to that moment in the game video when one is public.
+const stampEl = (snapshot, videoId, play) => {
+  const stamp = playStamp(snapshot, videoId, play);
+  if (!stamp) return null;
+  return h("span", { class: "pbp-time" }, stamp.href ? h("a", { href: stamp.href, target: "_blank", rel: "noopener", title: "Open the game video at this play" }, stamp.text) : stamp.text, " · ");
+};
 
 export function clipModal(clip, close) {
   const urls = driveUrls(clip.driveId);

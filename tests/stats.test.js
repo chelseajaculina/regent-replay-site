@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
-import { playerRows, summary } from "../js/model.js";
+import { playerRows, summary, clockTime, playStamp } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
 const g = (id, rest = {}) => ({ id, playerId: "p", date: "2026-01-0" + id, opponent: "X", reb: 1, ast: 2, stl: 0, blk: 0, fgm: 3, fga: 6, tpm: 1, tpa: 2, ftm: 2, fta: 2, shots: [], ...rest });
@@ -111,4 +111,13 @@ test("clipLines lists a player's plays game by game (newest first), with clips a
   const one = clipLines(snap, clips, "p", games, { game: "a" });
   assert.deepEqual(one.sections.map(s => s.game.videoId), ["a"]);
   assert.deepEqual(clipLines({}, [], "p", games).plays, 0);                            // no published play-by-play at all
+});
+
+test("play timestamps read m:ss and link to the YouTube video 3 seconds earlier", () => {
+  assert.equal(clockTime(754), "12:34");
+  assert.equal(clockTime(3725), "1:02:05");
+  const snap = { playByPlay: { yt: { youtubeId: "abc" }, up: {} } };
+  assert.deepEqual(playStamp(snap, "yt", { t: 100.4 }), { text: "1:40", href: "https://www.youtube.com/watch?v=abc&t=97s" });
+  assert.deepEqual(playStamp(snap, "up", { t: 60 }), { text: "1:00", href: null }); // uploaded games have no public video
+  assert.equal(playStamp(snap, "yt", {}), null); // snapshots published before timestamps existed
 });

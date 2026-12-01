@@ -74,3 +74,15 @@ export function clipLines(snapshot, clips, playerId, games, { game = "", only = 
   const withClips = sections.reduce((n, sec) => n + sec.groups.reduce((m, gr) => m + gr.plays.filter(p => p.clip).length, 0), 0);
   return { sections, plays, withClips };
 }
+
+// Video time as m:ss (h:mm:ss past an hour).
+export function clockTime(seconds) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0)), h = Math.floor(total / 3600), m = Math.floor(total % 3600 / 60), sec = total % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
+}
+// A play's timestamp and, for games filmed from YouTube, a link that opens the video 3 seconds before the play (like Film Room does).
+export function playStamp(snapshot, videoId, play) {
+  if (typeof play.t !== "number") return null;
+  const id = snapshot.playByPlay?.[videoId]?.youtubeId;
+  return { text: clockTime(play.t), href: id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}&t=${Math.max(0, Math.floor(play.t) - 3)}s` : null };
+}
