@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T10:32:00.097Z",
+ "generatedAt": "2026-12-01T11:07:33.038Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -108,7 +108,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
    },
    "defense": {
     "Rim Protection": 0,
@@ -159,7 +161,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
    },
    "defense": {
     "Rim Protection": 0,
@@ -210,7 +214,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
    },
    "defense": {
     "Rim Protection": 0,
@@ -261,7 +267,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
    },
    "defense": {
     "Rim Protection": 0,
@@ -312,7 +320,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
    },
    "defense": {
     "Rim Protection": 0,
@@ -331,8 +341,210 @@
    "source": "film"
   },
   {
+   "id": "film-haHEF7q3dQY-b3c6827d-b751-46c0-b344-150d14de1f0f",
+   "playerId": "b3c6827d-b751-46c0-b344-150d14de1f0f",
+   "videoId": "haHEF7q3dQY",
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "reb": 0,
+   "ast": 0,
+   "stl": 0,
+   "blk": 0,
+   "plusMinus": 0,
+   "fgm": 0,
+   "fga": 1,
+   "tpm": 0,
+   "tpa": 1,
+   "ftm": 0,
+   "fta": 0,
+   "deflections": 0,
+   "contested": 0,
+   "shots": [
+    {
+     "x": 3.2,
+     "y": 4.5,
+     "made": false
+    }
+   ],
+   "offense": {
+    "Catch & Shoot": 1,
+    "Off the Dribble": 0,
+    "PnR (Ball Handler)": 0,
+    "Dribble Handoff": 0,
+    "Transition": 0,
+    "Cuts": 0,
+    "Post Up": 0,
+    "Put Back": 0,
+    "BLOB": 0,
+    "SLOB": 0,
+    "Back Door Cut": 0,
+    "Flare": 0,
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
+   },
+   "defense": {
+    "Rim Protection": 0,
+    "Help Defense": 0,
+    "On-Ball Defense": 0,
+    "Rebounding": 0,
+    "Closeouts": 0
+   },
+   "oreb": 0,
+   "dreb": 0,
+   "tov": 0,
+   "pf": 1,
+   "ptouch": 0,
+   "quick": 0,
+   "minutes": 1.4,
+   "source": "film"
+  },
+  {
    "id": "film-haHEF7q3dQY-9b6a65b3-760b-4ab7-9780-88cd214ecd83",
    "playerId": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
+   "videoId": "haHEF7q3dQY",
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "reb": 2,
+   "ast": 3,
+   "stl": 2,
+   "blk": 0,
+   "plusMinus": 6,
+   "fgm": 0,
+   "fga": 3,
+   "tpm": 0,
+   "tpa": 2,
+   "ftm": 1,
+   "fta": 2,
+   "deflections": 4,
+   "contested": 0,
+   "shots": [
+    {
+     "x": 37.2,
+     "y": 61.1,
+     "made": false
+    },
+    {
+     "x": 27.2,
+     "y": 38.2,
+     "made": false
+    },
+    {
+     "x": 69.9,
+     "y": 57.1,
+     "made": false
+    }
+   ],
+   "offense": {
+    "Catch & Shoot": 1,
+    "Off the Dribble": 2,
+    "PnR (Ball Handler)": 0,
+    "Dribble Handoff": 0,
+    "Transition": 0,
+    "Cuts": 0,
+    "Post Up": 0,
+    "Put Back": 0,
+    "BLOB": 0,
+    "SLOB": 0,
+    "Back Door Cut": 0,
+    "Flare": 0,
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 0
+   },
+   "defense": {
+    "Rim Protection": 0,
+    "Help Defense": 0,
+    "On-Ball Defense": 0,
+    "Rebounding": 0,
+    "Closeouts": 0
+   },
+   "oreb": 0,
+   "dreb": 2,
+   "tov": 1,
+   "pf": 0,
+   "ptouch": 1,
+   "quick": 0,
+   "minutes": 12.8,
+   "source": "film"
+  },
+  {
+   "id": "film-haHEF7q3dQY-2194c159-eb56-4113-9d2a-6dba3fdaa511",
+   "playerId": "2194c159-eb56-4113-9d2a-6dba3fdaa511",
+   "videoId": "haHEF7q3dQY",
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "reb": 2,
+   "ast": 1,
+   "stl": 1,
+   "blk": 0,
+   "plusMinus": 6,
+   "fgm": 2,
+   "fga": 4,
+   "tpm": 0,
+   "tpa": 2,
+   "ftm": 0,
+   "fta": 0,
+   "deflections": 1,
+   "contested": 0,
+   "shots": [
+    {
+     "x": 48.2,
+     "y": 61.1,
+     "made": false
+    },
+    {
+     "x": 61.9,
+     "y": 9.2,
+     "made": true
+    },
+    {
+     "x": 41.2,
+     "y": 9.2,
+     "made": true
+    },
+    {
+     "x": 2.5,
+     "y": 6.2,
+     "made": false
+    }
+   ],
+   "offense": {
+    "Catch & Shoot": 3,
+    "Off the Dribble": 0,
+    "PnR (Ball Handler)": 0,
+    "Dribble Handoff": 0,
+    "Transition": 1,
+    "Cuts": 0,
+    "Post Up": 0,
+    "Put Back": 0,
+    "BLOB": 0,
+    "SLOB": 0,
+    "Back Door Cut": 1,
+    "Flare": 0,
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 1
+   },
+   "defense": {
+    "Rim Protection": 0,
+    "Help Defense": 0,
+    "On-Ball Defense": 0,
+    "Rebounding": 0,
+    "Closeouts": 0
+   },
+   "oreb": 2,
+   "dreb": 0,
+   "tov": 0,
+   "pf": 1,
+   "ptouch": 1,
+   "quick": 0,
+   "minutes": 12.8,
+   "source": "film"
+  },
+  {
+   "id": "film-haHEF7q3dQY-ba577db6-a879-4370-8426-e6773f78e5b1",
+   "playerId": "ba577db6-a879-4370-8426-e6773f78e5b1",
    "videoId": "haHEF7q3dQY",
    "opponent": "Monta Vista Matadors",
    "date": "2026-11-24",
@@ -340,16 +552,22 @@
    "ast": 0,
    "stl": 0,
    "blk": 0,
-   "plusMinus": -3,
-   "fgm": 0,
-   "fga": 0,
+   "plusMinus": 4,
+   "fgm": 1,
+   "fga": 1,
    "tpm": 0,
    "tpa": 0,
-   "ftm": 1,
-   "fta": 2,
+   "ftm": 0,
+   "fta": 0,
    "deflections": 0,
    "contested": 0,
-   "shots": [],
+   "shots": [
+    {
+     "x": 61.9,
+     "y": 11.2,
+     "made": true
+    }
+   ],
    "offense": {
     "Catch & Shoot": 0,
     "Off the Dribble": 0,
@@ -363,7 +581,9 @@
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 1
    },
    "defense": {
     "Rim Protection": 0,
@@ -374,68 +594,6 @@
    },
    "oreb": 0,
    "dreb": 1,
-   "tov": 1,
-   "pf": 0,
-   "ptouch": 0,
-   "quick": 0,
-   "minutes": 4.8,
-   "source": "film"
-  },
-  {
-   "id": "film-haHEF7q3dQY-2194c159-eb56-4113-9d2a-6dba3fdaa511",
-   "playerId": "2194c159-eb56-4113-9d2a-6dba3fdaa511",
-   "videoId": "haHEF7q3dQY",
-   "opponent": "Monta Vista Matadors",
-   "date": "2026-11-24",
-   "reb": 1,
-   "ast": 0,
-   "stl": 0,
-   "blk": 0,
-   "plusMinus": -3,
-   "fgm": 1,
-   "fga": 2,
-   "tpm": 0,
-   "tpa": 1,
-   "ftm": 0,
-   "fta": 0,
-   "deflections": 0,
-   "contested": 0,
-   "shots": [
-    {
-     "x": 48.2,
-     "y": 61.1,
-     "made": false
-    },
-    {
-     "x": 61.9,
-     "y": 9.2,
-     "made": true
-    }
-   ],
-   "offense": {
-    "Catch & Shoot": 2,
-    "Off the Dribble": 0,
-    "PnR (Ball Handler)": 0,
-    "Dribble Handoff": 0,
-    "Transition": 0,
-    "Cuts": 0,
-    "Post Up": 0,
-    "Put Back": 0,
-    "BLOB": 0,
-    "SLOB": 0,
-    "Back Door Cut": 1,
-    "Flare": 0,
-    "Curl": 0
-   },
-   "defense": {
-    "Rim Protection": 0,
-    "Help Defense": 0,
-    "On-Ball Defense": 0,
-    "Rebounding": 0,
-    "Closeouts": 0
-   },
-   "oreb": 1,
-   "dreb": 0,
    "tov": 0,
    "pf": 0,
    "ptouch": 0,
@@ -449,154 +607,57 @@
    "videoId": "haHEF7q3dQY",
    "opponent": "Monta Vista Matadors",
    "date": "2026-11-24",
-   "reb": 0,
+   "reb": 1,
    "ast": 0,
    "stl": 0,
-   "blk": 0,
-   "plusMinus": -3,
-   "fgm": 0,
-   "fga": 1,
+   "blk": 1,
+   "plusMinus": 6,
+   "fgm": 1,
+   "fga": 4,
    "tpm": 0,
-   "tpa": 1,
+   "tpa": 2,
    "ftm": 0,
    "fta": 0,
-   "deflections": 0,
+   "deflections": 3,
    "contested": 0,
    "shots": [
     {
      "x": 3.4,
      "y": 13.8,
      "made": false
-    }
-   ],
-   "offense": {
-    "Catch & Shoot": 1,
-    "Off the Dribble": 0,
-    "PnR (Ball Handler)": 0,
-    "Dribble Handoff": 0,
-    "Transition": 0,
-    "Cuts": 0,
-    "Post Up": 0,
-    "Put Back": 0,
-    "BLOB": 0,
-    "SLOB": 0,
-    "Back Door Cut": 0,
-    "Flare": 0,
-    "Curl": 0
-   },
-   "defense": {
-    "Rim Protection": 0,
-    "Help Defense": 0,
-    "On-Ball Defense": 0,
-    "Rebounding": 0,
-    "Closeouts": 0
-   },
-   "oreb": 0,
-   "dreb": 0,
-   "tov": 0,
-   "pf": 0,
-   "ptouch": 0,
-   "quick": 0,
-   "minutes": 4.8,
-   "source": "film"
-  },
-  {
-   "id": "film-haHEF7q3dQY-8f8f3df4-37a7-427a-987a-8f334501c8ab",
-   "playerId": "8f8f3df4-37a7-427a-987a-8f334501c8ab",
-   "videoId": "haHEF7q3dQY",
-   "opponent": "Monta Vista Matadors",
-   "date": "2026-11-24",
-   "reb": 0,
-   "ast": 0,
-   "stl": 0,
-   "blk": 0,
-   "plusMinus": -3,
-   "fgm": 1,
-   "fga": 1,
-   "tpm": 0,
-   "tpa": 0,
-   "ftm": 0,
-   "fta": 0,
-   "deflections": 0,
-   "contested": 0,
-   "shots": [
+    },
     {
-     "x": 61.8,
-     "y": 12.8,
+     "x": 56.2,
+     "y": 14.5,
+     "made": false
+    },
+    {
+     "x": 60.9,
+     "y": 9.5,
      "made": true
-    }
-   ],
-   "offense": {
-    "Catch & Shoot": 0,
-    "Off the Dribble": 1,
-    "PnR (Ball Handler)": 0,
-    "Dribble Handoff": 0,
-    "Transition": 0,
-    "Cuts": 0,
-    "Post Up": 0,
-    "Put Back": 0,
-    "BLOB": 0,
-    "SLOB": 0,
-    "Back Door Cut": 0,
-    "Flare": 0,
-    "Curl": 0
-   },
-   "defense": {
-    "Rim Protection": 0,
-    "Help Defense": 0,
-    "On-Ball Defense": 0,
-    "Rebounding": 0,
-    "Closeouts": 0
-   },
-   "oreb": 0,
-   "dreb": 0,
-   "tov": 0,
-   "pf": 0,
-   "ptouch": 0,
-   "quick": 0,
-   "minutes": 4.8,
-   "source": "film"
-  },
-  {
-   "id": "film-haHEF7q3dQY-58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
-   "playerId": "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
-   "videoId": "haHEF7q3dQY",
-   "opponent": "Monta Vista Matadors",
-   "date": "2026-11-24",
-   "reb": 1,
-   "ast": 1,
-   "stl": 0,
-   "blk": 0,
-   "plusMinus": -3,
-   "fgm": 0,
-   "fga": 1,
-   "tpm": 0,
-   "tpa": 0,
-   "ftm": 0,
-   "fta": 0,
-   "deflections": 0,
-   "contested": 0,
-   "shots": [
+    },
     {
-     "x": 38.2,
-     "y": 11.8,
+     "x": 4.9,
+     "y": 35.5,
      "made": false
     }
    ],
    "offense": {
-    "Catch & Shoot": 1,
+    "Catch & Shoot": 2,
     "Off the Dribble": 0,
     "PnR (Ball Handler)": 0,
     "Dribble Handoff": 0,
-    "Transition": 0,
-    "Cuts": 1,
+    "Transition": 1,
+    "Cuts": 0,
     "Post Up": 0,
     "Put Back": 0,
     "BLOB": 0,
     "SLOB": 0,
     "Back Door Cut": 0,
     "Flare": 0,
-    "Curl": 0
+    "Curl": 0,
+    "Floater": 1,
+    "Layup": 1
    },
    "defense": {
     "Rim Protection": 0,
@@ -609,9 +670,152 @@
    "dreb": 1,
    "tov": 0,
    "pf": 1,
+   "ptouch": 1,
+   "quick": 0,
+   "minutes": 12.8,
+   "source": "film"
+  },
+  {
+   "id": "film-haHEF7q3dQY-8f8f3df4-37a7-427a-987a-8f334501c8ab",
+   "playerId": "8f8f3df4-37a7-427a-987a-8f334501c8ab",
+   "videoId": "haHEF7q3dQY",
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "reb": 0,
+   "ast": 1,
+   "stl": 1,
+   "blk": 0,
+   "plusMinus": 6,
+   "fgm": 2,
+   "fga": 3,
+   "tpm": 0,
+   "tpa": 1,
+   "ftm": 0,
+   "fta": 0,
+   "deflections": 0,
+   "contested": 0,
+   "shots": [
+    {
+     "x": 61.8,
+     "y": 12.8,
+     "made": true
+    },
+    {
+     "x": 84.9,
+     "y": 47.6,
+     "made": false
+    },
+    {
+     "x": 40.5,
+     "y": 10.5,
+     "made": true
+    }
+   ],
+   "offense": {
+    "Catch & Shoot": 1,
+    "Off the Dribble": 1,
+    "PnR (Ball Handler)": 0,
+    "Dribble Handoff": 0,
+    "Transition": 2,
+    "Cuts": 0,
+    "Post Up": 0,
+    "Put Back": 0,
+    "BLOB": 0,
+    "SLOB": 0,
+    "Back Door Cut": 0,
+    "Flare": 0,
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 1
+   },
+   "defense": {
+    "Rim Protection": 0,
+    "Help Defense": 0,
+    "On-Ball Defense": 0,
+    "Rebounding": 0,
+    "Closeouts": 0
+   },
+   "oreb": 0,
+   "dreb": 0,
+   "tov": 0,
+   "pf": 0,
+   "ptouch": 1,
+   "quick": 0,
+   "minutes": 11.4,
+   "source": "film"
+  },
+  {
+   "id": "film-haHEF7q3dQY-58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
+   "playerId": "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
+   "videoId": "haHEF7q3dQY",
+   "opponent": "Monta Vista Matadors",
+   "date": "2026-11-24",
+   "reb": 3,
+   "ast": 1,
+   "stl": 1,
+   "blk": 0,
+   "plusMinus": 2,
+   "fgm": 2,
+   "fga": 4,
+   "tpm": 0,
+   "tpa": 0,
+   "ftm": 0,
+   "fta": 1,
+   "deflections": 0,
+   "contested": 0,
+   "shots": [
+    {
+     "x": 38.2,
+     "y": 11.8,
+     "made": false
+    },
+    {
+     "x": 39.9,
+     "y": 11.2,
+     "made": false
+    },
+    {
+     "x": 59.2,
+     "y": 10.5,
+     "made": true
+    },
+    {
+     "x": 39.2,
+     "y": 11.5,
+     "made": true
+    }
+   ],
+   "offense": {
+    "Catch & Shoot": 1,
+    "Off the Dribble": 0,
+    "PnR (Ball Handler)": 0,
+    "Dribble Handoff": 0,
+    "Transition": 1,
+    "Cuts": 1,
+    "Post Up": 0,
+    "Put Back": 1,
+    "BLOB": 0,
+    "SLOB": 0,
+    "Back Door Cut": 0,
+    "Flare": 0,
+    "Curl": 0,
+    "Floater": 0,
+    "Layup": 3
+   },
+   "defense": {
+    "Rim Protection": 0,
+    "Help Defense": 0,
+    "On-Ball Defense": 0,
+    "Rebounding": 0,
+    "Closeouts": 0
+   },
+   "oreb": 1,
+   "dreb": 2,
+   "tov": 3,
+   "pf": 1,
    "ptouch": 0,
    "quick": 0,
-   "minutes": 4.8,
+   "minutes": 8,
    "source": "film"
   }
  ],
@@ -619,22 +823,24 @@
   {
    "playerId": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
    "games": 2,
-   "scoredOn": 0,
-   "allowed": 0,
-   "breakdowns": 0,
-   "reasons": {},
-   "defAtt": 0,
-   "defMade": 0
+   "scoredOn": 1,
+   "allowed": 2,
+   "breakdowns": 1,
+   "reasons": {
+    "Transition": 1
+   },
+   "defAtt": 3,
+   "defMade": 1
   },
   {
    "playerId": "2194c159-eb56-4113-9d2a-6dba3fdaa511",
    "games": 2,
    "scoredOn": 0,
    "allowed": 0,
-   "breakdowns": 2,
+   "breakdowns": 3,
    "reasons": {
     "Back door cut": 1,
-    "Missed rotation": 1
+    "Missed rotation": 2
    },
    "defAtt": 0,
    "defMade": 0
@@ -656,9 +862,11 @@
    "games": 2,
    "scoredOn": 1,
    "allowed": 3,
-   "breakdowns": 0,
-   "reasons": {},
-   "defAtt": 1,
+   "breakdowns": 2,
+   "reasons": {
+    "Transition": 2
+   },
+   "defAtt": 3,
    "defMade": 1
   },
   {
@@ -676,6 +884,28 @@
    "games": 1,
    "scoredOn": 0,
    "allowed": 0,
+   "breakdowns": 1,
+   "reasons": {
+    "Late closeout": 1
+   },
+   "defAtt": 1,
+   "defMade": 0
+  },
+  {
+   "playerId": "ba577db6-a879-4370-8426-e6773f78e5b1",
+   "games": 1,
+   "scoredOn": 0,
+   "allowed": 0,
+   "breakdowns": 0,
+   "reasons": {},
+   "defAtt": 0,
+   "defMade": 0
+  },
+  {
+   "playerId": "b3c6827d-b751-46c0-b344-150d14de1f0f",
+   "games": 1,
+   "scoredOn": 0,
+   "allowed": 0,
    "breakdowns": 0,
    "reasons": {},
    "defAtt": 0,
@@ -683,8 +913,8 @@
   }
  ],
  "defenseCoverage": {
-  "att": 4,
-  "attributed": 4,
+  "att": 10,
+  "attributed": 10,
   "legacy": 0
  },
  "playByPlay": {
@@ -937,6 +1167,791 @@
       "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
      ],
      "noteId": 12
+    },
+    {
+     "id": 27,
+     "period": 1,
+     "label": "Opp. rebound",
+     "text": "Opponent rebound.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 28,
+     "period": 1,
+     "label": "Opp. 3PT missed",
+     "text": "Opponent 3PT missed · Defender #11 Maariyah Alizai · Contested · Breakdown: Transition (#11 Maariyah Alizai)",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 29,
+     "period": 1,
+     "label": "Opp. foul",
+     "text": "Foul on an opponent player.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 30,
+     "period": 1,
+     "label": "Substitution",
+     "text": "#10 Bella Ortiz subbed in for #24 Nitya Uppalapati.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
+      "ba577db6-a879-4370-8426-e6773f78e5b1"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 31,
+     "period": 1,
+     "label": "2PT missed",
+     "text": "#11 Maariyah Alizai missed a 2-pointer from at the rim.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 13
+    },
+    {
+     "id": 32,
+     "period": 1,
+     "label": "Paint touch",
+     "text": "#11 Maariyah Alizai touched the ball in the paint.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 14
+    },
+    {
+     "id": 33,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#11 Maariyah Alizai deflected a pass.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 15
+    },
+    {
+     "id": 34,
+     "period": 1,
+     "label": "Steal",
+     "text": "#5 U'ilani Wells stole the ball.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 16
+    },
+    {
+     "id": 35,
+     "period": 1,
+     "label": "2PT made",
+     "text": "#11 Maariyah Alizai made a 2-pointer (transition) from in the paint (assist: #3 Arabella Valbuena).",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20",
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 17
+    },
+    {
+     "id": 36,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#3 Arabella Valbuena deflected a pass.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 18
+    },
+    {
+     "id": 37,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#3 Arabella Valbuena deflected a pass.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 19
+    },
+    {
+     "id": 38,
+     "period": 1,
+     "label": "Paint touch",
+     "text": "#13 Megan McFadden touched the ball in the paint.",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": 20
+    },
+    {
+     "id": 39,
+     "period": 1,
+     "label": "2PT made",
+     "text": "#10 Bella Ortiz made a 2-pointer from in the paint (assist: #13 Megan McFadden).",
+     "playerIds": [
+      "ba577db6-a879-4370-8426-e6773f78e5b1",
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": 21
+    },
+    {
+     "id": 40,
+     "period": 1,
+     "label": "Foul",
+     "text": "#5 U'ilani Wells committed a foul.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 22
+    },
+    {
+     "id": 41,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#3 Arabella Valbuena deflected a pass.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 23
+    },
+    {
+     "id": 42,
+     "period": 1,
+     "label": "Opp. 2PT missed",
+     "text": "Opponent 2PT missed · Defender #3 Arabella Valbuena · Contested",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 43,
+     "period": 1,
+     "label": "Def. rebound",
+     "text": "#3 Arabella Valbuena grabbed a defensive rebound.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 24
+    },
+    {
+     "id": 44,
+     "period": 1,
+     "label": "2PT made",
+     "text": "#5 U'ilani Wells made a 2-pointer (transition) from at the rim (assist: #3 Arabella Valbuena).",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511",
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 25
+    },
+    {
+     "id": 45,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#11 Maariyah Alizai deflected a pass.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 26
+    },
+    {
+     "id": 46,
+     "period": 1,
+     "label": "Steal",
+     "text": "#3 Arabella Valbuena stole the ball.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 27
+    },
+    {
+     "id": 47,
+     "period": 1,
+     "label": "3PT missed",
+     "text": "#13 Megan McFadden missed a 3-pointer (transition) from the right wing.",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": 28
+    },
+    {
+     "id": 48,
+     "period": 1,
+     "label": "Opp. rebound",
+     "text": "Opponent rebound.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 49,
+     "period": 1,
+     "label": "Opp. 2PT made",
+     "text": "Opponent 2PT made · Defender #3 Arabella Valbuena · Open · Breakdown: Transition (#3 Arabella Valbuena)",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 50,
+     "period": 1,
+     "label": "3PT missed",
+     "text": "#11 Maariyah Alizai missed a 3-pointer from the left wing.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 29
+    },
+    {
+     "id": 51,
+     "period": 1,
+     "label": "Opp. rebound",
+     "text": "Opponent rebound.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 52,
+     "period": 1,
+     "label": "Opp. turnover",
+     "text": "Opponent turnover.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 53,
+     "period": 1,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Zone defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 54,
+     "period": 1,
+     "label": "3PT missed",
+     "text": "#3 Arabella Valbuena missed a 3-pointer from the left wing.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 30
+    },
+    {
+     "id": 55,
+     "period": 1,
+     "label": "Opp. turnover",
+     "text": "Opponent turnover.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 56,
+     "period": 1,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Press defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 57,
+     "period": 1,
+     "label": "Substitution",
+     "text": "#24 Nitya Uppalapati subbed in for #10 Bella Ortiz.",
+     "playerIds": [
+      "ba577db6-a879-4370-8426-e6773f78e5b1",
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 58,
+     "period": 1,
+     "label": "2PT missed",
+     "text": "#24 Nitya Uppalapati missed a 2-pointer (transition) from in the paint.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 31
+    },
+    {
+     "id": 59,
+     "period": 1,
+     "label": "Off. rebound",
+     "text": "#24 Nitya Uppalapati grabbed an offensive rebound.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 32
+    },
+    {
+     "id": 60,
+     "period": 1,
+     "label": "2PT made",
+     "text": "#24 Nitya Uppalapati made a 2-pointer (put back) from in the paint.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 33
+    },
+    {
+     "id": 61,
+     "period": 1,
+     "label": "High five",
+     "text": "#11 Maariyah Alizai earned a high five.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 34
+    },
+    {
+     "id": 62,
+     "period": 1,
+     "label": "High five",
+     "text": "#3 Arabella Valbuena earned a high five.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 35
+    },
+    {
+     "id": 63,
+     "period": 1,
+     "label": "High five",
+     "text": "#24 Nitya Uppalapati earned a high five.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 36
+    },
+    {
+     "id": 64,
+     "period": 1,
+     "label": "High five",
+     "text": "#5 U'ilani Wells earned a high five.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 37
+    },
+    {
+     "id": 65,
+     "period": 1,
+     "label": "High five",
+     "text": "#24 Nitya Uppalapati earned a high five.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 38
+    },
+    {
+     "id": 66,
+     "period": 1,
+     "label": "Opp. foul",
+     "text": "Foul on an opponent player.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 67,
+     "period": 1,
+     "label": "FT missed",
+     "text": "#24 Nitya Uppalapati missed a free throw.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 39
+    },
+    {
+     "id": 68,
+     "period": 1,
+     "label": "Off. rebound",
+     "text": "#5 U'ilani Wells grabbed an offensive rebound.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 40
+    },
+    {
+     "id": 69,
+     "period": 1,
+     "label": "2PT missed",
+     "text": "#3 Arabella Valbuena missed a 2-pointer from the left mid-range.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 41
+    },
+    {
+     "id": 70,
+     "period": 1,
+     "label": "Opp. rebound",
+     "text": "Opponent rebound.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 71,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#5 U'ilani Wells deflected a pass.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 42
+    },
+    {
+     "id": 72,
+     "period": 1,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Zone defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 73,
+     "period": 1,
+     "label": "Paint touch",
+     "text": "#3 Arabella Valbuena touched the ball in the paint.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 43
+    },
+    {
+     "id": 74,
+     "period": 1,
+     "label": "2PT made",
+     "text": "#24 Nitya Uppalapati made a 2-pointer from in the paint (assist: #3 Arabella Valbuena).",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 44
+    },
+    {
+     "id": 75,
+     "period": 1,
+     "label": "Deflection",
+     "text": "#3 Arabella Valbuena deflected a pass.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 45
+    },
+    {
+     "id": 76,
+     "period": 1,
+     "label": "Steal",
+     "text": "#3 Arabella Valbuena stole the ball.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 46
+    },
+    {
+     "id": 77,
+     "period": 2,
+     "label": "Substitution",
+     "text": "#2 Lyra Griffin subbed in for #13 Megan McFadden.",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab",
+      "b3c6827d-b751-46c0-b344-150d14de1f0f"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 78,
+     "period": 2,
+     "label": "Substitution",
+     "text": "#10 Bella Ortiz subbed in for #24 Nitya Uppalapati.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc",
+      "ba577db6-a879-4370-8426-e6773f78e5b1"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 79,
+     "period": 2,
+     "label": "Opp. 2PT missed",
+     "text": "Opponent 2PT missed · Defender #3 Arabella Valbuena · Contested · Breakdown: Missed rotation (#5 U'ilani Wells)",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 80,
+     "period": 2,
+     "label": "Def. rebound",
+     "text": "#11 Maariyah Alizai grabbed a defensive rebound.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 47
+    },
+    {
+     "id": 81,
+     "period": 2,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Press defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 82,
+     "period": 2,
+     "label": "3PT missed",
+     "text": "#3 Arabella Valbuena missed a 3-pointer from the right wing.",
+     "playerIds": [
+      "9b6a65b3-760b-4ab7-9780-88cd214ecd83"
+     ],
+     "noteId": 48
+    },
+    {
+     "id": 83,
+     "period": 2,
+     "label": "Opp. rebound",
+     "text": "Opponent rebound.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 84,
+     "period": 2,
+     "label": "Opp. 2PT missed",
+     "text": "Opponent 2PT missed · Defender #11 Maariyah Alizai · Contested · Breakdown: Transition (#11 Maariyah Alizai)",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 85,
+     "period": 2,
+     "label": "Block",
+     "text": "#11 Maariyah Alizai blocked a shot.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 49
+    },
+    {
+     "id": 86,
+     "period": 2,
+     "label": "Def. rebound",
+     "text": "#10 Bella Ortiz grabbed a defensive rebound.",
+     "playerIds": [
+      "ba577db6-a879-4370-8426-e6773f78e5b1"
+     ],
+     "noteId": 50
+    },
+    {
+     "id": 87,
+     "period": 2,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Zone defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 88,
+     "period": 2,
+     "label": "3PT missed",
+     "text": "#2 Lyra Griffin missed a 3-pointer from the left corner.",
+     "playerIds": [
+      "b3c6827d-b751-46c0-b344-150d14de1f0f"
+     ],
+     "noteId": 51
+    },
+    {
+     "id": 89,
+     "period": 2,
+     "label": "Foul",
+     "text": "#2 Lyra Griffin committed a foul.",
+     "playerIds": [
+      "b3c6827d-b751-46c0-b344-150d14de1f0f"
+     ],
+     "noteId": 52
+    },
+    {
+     "id": 90,
+     "period": 2,
+     "label": "Substitution",
+     "text": "#13 Megan McFadden subbed in for #2 Lyra Griffin.",
+     "playerIds": [
+      "b3c6827d-b751-46c0-b344-150d14de1f0f",
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 91,
+     "period": 2,
+     "label": "Substitution",
+     "text": "#24 Nitya Uppalapati subbed in for #10 Bella Ortiz.",
+     "playerIds": [
+      "ba577db6-a879-4370-8426-e6773f78e5b1",
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 92,
+     "period": 2,
+     "label": "Opp. turnover",
+     "text": "Opponent turnover.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 93,
+     "period": 2,
+     "label": "Opp. defense",
+     "text": "Opponent switched to Press defense.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 94,
+     "period": 2,
+     "label": "3PT missed",
+     "text": "#5 U'ilani Wells missed a 3-pointer from the left corner.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 53
+    },
+    {
+     "id": 95,
+     "period": 2,
+     "label": "Foul",
+     "text": "#11 Maariyah Alizai committed a foul.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 54
+    },
+    {
+     "id": 96,
+     "period": 2,
+     "label": "Opp. FT missed",
+     "text": "Opponent free throw missed.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 97,
+     "period": 2,
+     "label": "Opp. FT made",
+     "text": "Opponent free throw made.",
+     "playerIds": [],
+     "noteId": null
+    },
+    {
+     "id": 98,
+     "period": 2,
+     "label": "Turnover",
+     "text": "#24 Nitya Uppalapati turned the ball over.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 55
+    },
+    {
+     "id": 99,
+     "period": 2,
+     "label": "Deflection",
+     "text": "#11 Maariyah Alizai deflected a pass.",
+     "playerIds": [
+      "282b0a4f-6931-4031-970d-b870d5e51e20"
+     ],
+     "noteId": 56
+    },
+    {
+     "id": 100,
+     "period": 2,
+     "label": "Opp. 3PT missed",
+     "text": "Opponent 3PT missed · Defender #13 Megan McFadden · Contested · Breakdown: Late closeout (#13 Megan McFadden)",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": null
+    },
+    {
+     "id": 101,
+     "period": 2,
+     "label": "Def. rebound",
+     "text": "#24 Nitya Uppalapati grabbed a defensive rebound.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 57
+    },
+    {
+     "id": 102,
+     "period": 2,
+     "label": "2PT made",
+     "text": "#13 Megan McFadden made a 2-pointer (transition) from in the paint (assist: #5 U'ilani Wells).",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab",
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 58
+    },
+    {
+     "id": 103,
+     "period": 2,
+     "label": "Steal",
+     "text": "#13 Megan McFadden stole the ball.",
+     "playerIds": [
+      "8f8f3df4-37a7-427a-987a-8f334501c8ab"
+     ],
+     "noteId": 59
+    },
+    {
+     "id": 104,
+     "period": 2,
+     "label": "Paint touch",
+     "text": "#5 U'ilani Wells touched the ball in the paint.",
+     "playerIds": [
+      "2194c159-eb56-4113-9d2a-6dba3fdaa511"
+     ],
+     "noteId": 60
+    },
+    {
+     "id": 105,
+     "period": 2,
+     "label": "Turnover",
+     "text": "#24 Nitya Uppalapati turned the ball over.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 61
+    },
+    {
+     "id": 106,
+     "period": 2,
+     "label": "Steal",
+     "text": "#24 Nitya Uppalapati stole the ball.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 62
+    },
+    {
+     "id": 107,
+     "period": 2,
+     "label": "Turnover",
+     "text": "#24 Nitya Uppalapati turned the ball over.",
+     "playerIds": [
+      "58ae9dd5-324e-470b-ab57-b1d67bf8fbfc"
+     ],
+     "noteId": 63
     }
    ]
   }
