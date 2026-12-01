@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T19:29:53.139Z",
+ "generatedAt": "2026-12-01T06:39:18.379Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -72,102 +72,6 @@
    "position": "",
    "squad": "Varsity",
    "grade": 12
-  },
-  {
-   "id": "f6c74ea4-e339-464a-8793-a560d02aada4",
-   "number": 1,
-   "name": "Addie Balagot",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "b6fc7f3f-f4de-41d3-be93-6c7f2d79e736",
-   "number": 10,
-   "name": "Amelia Alizai",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "c025d577-a4f9-4db6-8cef-99b626b76abd",
-   "number": 11,
-   "name": "Audrina Guardado",
-   "position": "",
-   "squad": "JV",
-   "grade": 9
-  },
-  {
-   "id": "ec9cacdc-cb9d-4d05-8c2c-4c9c1491a92e",
-   "number": 44,
-   "name": "Callie Ramones",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "e552dad1-6c62-4691-98d2-83bcb98fba67",
-   "number": 25,
-   "name": "Greta Giberson",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "4562acb9-0658-4295-beda-81e875e177a2",
-   "number": 23,
-   "name": "Maddie Hernandez",
-   "position": "",
-   "squad": "JV",
-   "grade": 9
-  },
-  {
-   "id": "250280a1-04ec-48a5-a79d-22fc281e1926",
-   "number": 24,
-   "name": "Millie Pierre",
-   "position": "",
-   "squad": "JV",
-   "grade": 9
-  },
-  {
-   "id": "7f68f12a-0801-4a29-a9f6-2626e31ce424",
-   "number": 13,
-   "name": "Monica Wyman",
-   "position": "",
-   "squad": "JV",
-   "grade": 9
-  },
-  {
-   "id": "15c268a4-77be-4c7a-b7b6-5bb5f3d28d5f",
-   "number": 3,
-   "name": "Natalia Morales",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "16d47dc5-8688-4b9e-b540-0c27b9fad9bf",
-   "number": 12,
-   "name": "Nicola Field",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "3a99b0db-58cc-479d-959f-94ca443a4d0e",
-   "number": 5,
-   "name": "Shannon Paunet",
-   "position": "",
-   "squad": "JV",
-   "grade": 10
-  },
-  {
-   "id": "e7617a9d-e7da-4119-b1b2-c802d4a027b1",
-   "number": 4,
-   "name": "Symphony Cerezo",
-   "position": "",
-   "squad": "JV",
-   "grade": 9
   }
  ],
  "games": [

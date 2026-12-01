@@ -123,3 +123,10 @@ main { grid-template-columns: minmax(0, 1fr); }
 main > div { min-width: 0; display: grid; gap: 14px; }
 .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+/* No side panel at any width: just the Regent Replay top bar, with the page links under it. */
+.app-shell { grid-template-columns: minmax(0, 1fr); }
+.sidebar { display: none; }
+.mobile-nav { display: flex; gap: 6px; padding: 8px max(20px, 2.3vw); background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 64px; z-index: 19; }
+.mobile-nav a { padding: 8px 18px; border-radius: 7px; font-weight: 650; font-size: .85rem; color: var(--ink); text-decoration: none; background: #f1f5f8; }
+.mobile-nav a[aria-current="page"] { background: var(--navy); color: white; }
+@media (max-width: 860px) { .mobile-nav { padding: 8px 16px; } .mobile-nav a { flex: 1; text-align: center; padding: 10px 8px; } }

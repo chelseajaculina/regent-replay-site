@@ -2,7 +2,7 @@ import { h } from "./dom.js";
 import { clipModal, profileView, rosterView, teamView } from "./views.js";
 
 const app = document.getElementById("app");
-let snapshot = null, clips = [], squad = "Varsity", gameId = "", lastPlayer = "", pbpAll = false, teamGame = "";
+let snapshot = null, clips = [], gameId = "", lastPlayer = "", pbpAll = false, teamGame = "";
 
 async function load() {
   try {
@@ -34,10 +34,10 @@ function render(event) {
     app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), pbpAll, value => { pbpAll = value; render(); }));
   } else if (page === "team") {
     lastPlayer = "";
-    app.replaceChildren(teamView(snapshot, squad, value => { squad = value; teamGame = ""; render(); }, teamGame, value => { teamGame = value; render(); }));
+    app.replaceChildren(teamView(snapshot, teamGame, value => { teamGame = value; render(); }));
   } else {
     lastPlayer = "";
-    app.replaceChildren(rosterView(snapshot, squad, value => { squad = value; render(); }));
+    app.replaceChildren(rosterView(snapshot));
   }
 }
 

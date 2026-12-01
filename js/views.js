@@ -8,21 +8,18 @@ const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(
 const shortDate = v => new Date(v + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export function rosterView(snapshot, squad, setSquad) {
-  const squads = ["Varsity", "JV"];
-  const list = snapshot.players.filter(p => p.squad === squad).sort((a, b) => a.number - b.number);
+export function rosterView(snapshot) {
+  const list = snapshot.players.slice().sort((a, b) => a.number - b.number);
   return h("div", {},
-    h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Player Analytics"), h("p", {}, "Individual game stats and performance insights."),
-      h("div", { class: "tabs", role: "group", "aria-label": "Roster" }, squads.map(s =>
-        h("button", { "aria-pressed": String(s === squad), onclick: () => setSquad(s) }, `${s} (${snapshot.players.filter(p => p.squad === s).length})`))))),
+    h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Player Analytics"), h("p", {}, "Individual game stats and performance insights."))),
     list.length ? h("div", { class: "roster-grid" }, list.map(p => {
       const t = summary(gamesFor(snapshot, p.id)), pg = perGame(t), d = snapshot.defense.find(r => r.playerId === p.id);
       return h("a", { class: "roster-tile", href: `#/player/${encodeURIComponent(p.id)}` },
         h("span", { class: "avatar", "aria-hidden": "true" }, initials(p.name)), h("strong", {}, `#${p.number} ${p.name}`),
-        h("small", { class: "muted" }, [p.position, p.grade ? `Grade ${p.grade}` : ""].filter(Boolean).join(" · ") || p.squad),
+        h("small", { class: "muted" }, [p.position, p.grade ? `Grade ${p.grade}` : ""].filter(Boolean).join(" · ") || "Varsity"),
         h("span", { class: "roster-stats" }, t.gp ? [["PTS", pg.pts], ["REB", pg.reb], ["AST", pg.ast]].map(([l, v]) => h("span", {}, h("b", {}, one(v)), l)) : h("em", { class: "muted" }, "No games logged")),
         d && (d.allowed > 0 || d.breakdowns > 0) ? h("small", { class: "muted" }, `Scored on: ${d.allowed} pts · Breakdowns: ${d.breakdowns}`) : null);
-    })) : h("p", { class: "empty" }, `No ${squad} players published yet.`));
+    })) : h("p", { class: "empty" }, "No players published yet."));
 }
 
 export function profileView(snapshot, clips, playerId, gameId, setGame, openClip, pbpAll = false, setPbpAll = () => {}) {
@@ -34,7 +31,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   const t = summary(rows), pg = perGame(t);
   const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
   const head = h("div", { class: "page-heading" }, h("div", {}, h("a", { class: "back", href: "#/players" }, "← All players"),
-    h("h1", {}, `#${player.number} ${player.name}`), h("p", {}, [player.squad, player.position, player.grade ? "Grade " + player.grade : ""].filter(Boolean).join(" · "))));
+    h("h1", {}, `#${player.number} ${player.name}`), h("p", {}, [player.position, player.grade ? "Grade " + player.grade : ""].filter(Boolean).join(" · "))));
   if (!all.length) return h("div", {}, head, h("p", { class: "empty" }, "No games published for this player yet."));
 
   const select = h("select", { "aria-label": "Game", onchange: e => setGame(e.target.value) },
@@ -96,8 +93,8 @@ export function clipModal(clip, close) {
   document.body.append(modal);
 }
 
-export function teamView(snapshot, squad, setSquad, key = "", setKey = () => {}) {
-  const squads = ["Varsity", "JV"];
+export function teamView(snapshot, key = "", setKey = () => {}) {
+  const squad = "Varsity"; // JV is not published on this site
   const allGames = teamGames(snapshot, squad);
   const picked = allGames.find(g => g.key === key);
   const games = picked ? [picked] : allGames, t = teamSeason(games), gp = t.gp;
@@ -105,8 +102,7 @@ export function teamView(snapshot, squad, setSquad, key = "", setKey = () => {})
   const per = value => gp ? one(value / gp) : "—";
   const stat = value => picked ? value : per(value); // one game shows totals; all games show per-game averages
   const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", {}, "Combined stats for every player logged in each game."),
-    h("div", { class: "tabs", role: "group", "aria-label": "Squad" }, squads.map(s =>
-      h("button", { "aria-pressed": String(s === squad), onclick: () => setSquad(s) }, `${s} (${snapshot.players.filter(p => p.squad === s).length})`)),
+    h("div", { class: "tabs" },
       allGames.length ? h("select", { "aria-label": "Game", onchange: e => setKey(e.target.value) },
         h("option", { value: "" }, `All games (${allGames.length})`),
         allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null)));
