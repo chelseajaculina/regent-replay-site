@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T21:13:37.952Z",
+ "generatedAt": "2026-12-01T21:16:36.632Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -1261,6 +1261,21 @@
    "date": "2026-11-19",
    "vsDefense": {},
    "scoredOn": {},
+   "score": {
+    "us": 0,
+    "opp": 0
+   },
+   "oppTotals": {
+    "fgm": 0,
+    "fga": 0,
+    "tpm": 0,
+    "tpa": 0,
+    "ftm": 0,
+    "fta": 0,
+    "tov": 0,
+    "reb": 0,
+    "pf": 0
+   },
    "youtubeId": "dlXOjV94G9g",
    "plays": []
   },
@@ -1281,6 +1296,21 @@
     "Post Up": 1,
     "SLOB": 1,
     "BLOB": 1
+   },
+   "score": {
+    "us": 53,
+    "opp": 42
+   },
+   "oppTotals": {
+    "fgm": 14,
+    "fga": 43,
+    "tpm": 3,
+    "tpa": 18,
+    "ftm": 11,
+    "fta": 18,
+    "tov": 5,
+    "reb": 18,
+    "pf": 16
    },
    "youtubeId": "haHEF7q3dQY",
    "plays": [

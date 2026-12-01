@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
+import { gameReport, oppFor } from "../js/report.js";
 import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
@@ -134,4 +135,23 @@ test("scoredOnMix sums opponent baskets by tag, most common first and Not tagged
   const snap = { playByPlay: { a: { scoredOn: { "Late closeout": 2, "Not tagged": 5, SLOB: 1 } }, b: { scoredOn: { SLOB: 2 } }, c: {} } };
   assert.deepEqual(scoredOnMix(snap, [{ videoId: "a" }, { videoId: "b" }, { videoId: "c" }]), [["Late closeout", 2], ["SLOB", 3], ["Not tagged", 5]].sort((x, y) => (x[0] === "Not tagged") - (y[0] === "Not tagged") || y[1] - x[1]));
   assert.deepEqual(scoredOnMix(snap, []), []);
+});
+
+test("gameReport picks the 3 best offensive areas and 3 weakest defensive areas, and tolerates missing opponent data", () => {
+  const rows = [{ fgm: 20, fga: 40, tpm: 6, tpa: 12, ftm: 8, fta: 10, ast: 15, oreb: 12, dreb: 15, tov: 22, stl: 3, deflections: 4, pf: 20, ptouch: 14, quick: 5 }];
+  const opp = { fgm: 24, fga: 45, tpm: 8, tpa: 14, ftm: 15, fta: 20, tov: 8, reb: 30, pf: 12, pts: 71 };
+  const r = gameReport(rows, opp, { "Late closeout": 5, "Not tagged": 9, Transition: 1 }, 1);
+  assert.equal(r.offense.length, 3);
+  assert.ok(r.offense.every(item => item.title && item.detail));
+  assert.ok(!r.offense.some(item => item.key === "tov")); // 22 turnovers is not something to praise
+  assert.equal(r.defense.length, 3);
+  assert.ok(r.defense.some(item => item.title.includes("Late closeout")) || r.defense.some(item => item.key === "oppfg")); // a weak area of the game
+  assert.equal(gameReport(rows, null, {}, 1).defense.every(item => item.key === "active" || item.key === "dreb"), true); // no opponent data: only our own defensive stats
+  assert.deepEqual(gameReport([{ fgm: 1, fga: 3 }], null, {}, 1), { offense: [], defense: [] }); // too little film to say anything
+});
+test("oppFor adds up the opponent totals the snapshot published, or reports none", () => {
+  const snap = { playByPlay: { a: { oppTotals: { fgm: 3, fga: 8, tpm: 1, tpa: 2, ftm: 2, fta: 3, tov: 4, reb: 5, pf: 6 }, score: { us: 40, opp: 30 }, scoredOn: { SLOB: 1 } }, b: {} } };
+  const r = oppFor(snap, ["a", "b"]);
+  assert.deepEqual([r.opp.fgm, r.opp.pts, r.scoredOn], [3, 30, { SLOB: 1 }]);
+  assert.equal(oppFor(snap, ["b"]).opp, null);
 });

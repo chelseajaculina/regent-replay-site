@@ -4,6 +4,7 @@ import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points
 import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { driveUrls } from "./clips.js";
 import { pie } from "./pie.js";
+import { gameReport, oppFor } from "./report.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
 const shortDate = v => new Date(v + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -199,6 +200,21 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const chart = h("div", { class: "panel" }, h("h2", {}, `Team shot chart (${picked ? "this game" : "all games"})`), court(shots),
     h("ul", { class: "legend" }, h("li", {}, h("span", { class: "dot made" }), ` Made (${made})`), h("li", {}, h("span", { class: "x" }, "×"), ` Missed (${shots.length - made})`)));
 
+  // Game report: 3 offensive strengths and 3 defensive areas to work on, for one game or one card per game.
+  const reportBody = g => {
+    const { opp, scoredOn } = oppFor(snapshot, [g.videoId]);
+    const report = gameReport(g.rows, opp, scoredOn, 1);
+    const list = (items, empty) => items.length ? h("ol", { class: "report-list" }, items.map(item => h("li", {}, h("b", {}, item.title), h("span", {}, item.detail)))) : h("p", { class: "muted tiny" }, empty);
+    return h("div", { class: "report-grid" },
+      h("div", {}, h("h3", { class: "report-good" }, "3 things we did well on offense"), list(report.offense, "Not enough shots logged for this game to judge the offense.")),
+      h("div", {}, h("h3", { class: "report-work" }, "3 things to work on defensively"), list(report.defense, "Not enough film logged for this game to judge the defense.")));
+  };
+  const reportTitle = g => { const s = snapshot.playByPlay?.[g.videoId]?.score; return `vs ${g.opponent} · ${shortDate(g.date)}${s && (s.us || s.opp) ? ` · ${s.us > s.opp ? "W" : s.us < s.opp ? "L" : "T"} ${s.us}–${s.opp}` : ""}`; };
+  const reportPanel = h("div", { class: "panel" }, h("h2", {}, picked ? "Game report" : "Game reports"),
+    h("p", { class: "muted tiny" }, "Picked automatically by comparing each area with typical high-school numbers: the three best offensive areas and the three weakest defensive areas."),
+    picked ? reportBody(picked)
+      : [...games].reverse().map((g, i) => h("details", { class: "report-game", open: i === 0 }, h("summary", {}, reportTitle(g)), reportBody(g))));
+
   const mix = offenseMix(games), top = mix.length ? mix[0][1] : 1;
   const mixPanel = h("div", { class: "panel" }, h("h2", {}, "How shots were created"),
     mix.length ? h("ul", { class: "mix" }, mix.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar", style: `width:${Math.max(4, n / top * 100)}%` }), h("b", {}, n))))
@@ -215,5 +231,5 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     scored.length ? h("ul", { class: "mix" }, scored.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar-track" }, h("span", { class: "bar", style: `width:${Math.max(4, n / scoredTop * 100)}%` })), h("b", {}, n))))
       : h("p", { class: "muted" }, "No opponent baskets logged yet."));
 
-  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "stack" }, mixPanel, scoredPanel));
+  return h("div", {}, heading, tiles, reportPanel, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "stack" }, mixPanel, scoredPanel));
 }
