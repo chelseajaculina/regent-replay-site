@@ -203,3 +203,14 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
   .stat-strip div:nth-child(8) { grid-column: 6 / span 2; }
   .stat-strip div:nth-child(9) { grid-column: 8 / span 2; }
 }
+
+/* Team Overview on phones: PTS REB AST STL BLK on the first row, the rest below; leaders and game log stack full width */
+@media (max-width: 860px) {
+  .team-tiles { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px; }
+  .team-tiles div { grid-column: span 5; padding: 9px 2px; }
+  .team-tiles div:nth-child(-n+5) { grid-column: span 4; }
+  .team-tiles b { font-size: 1.25rem; } .team-tiles span { font-size: .66rem; }
+  .page-heading { align-items: stretch; } .page-heading .tabs select { width: 100%; }
+  .leaders li { padding: 9px 0; font-size: .95rem; }
+  .mix li { font-size: .85rem; }
+}

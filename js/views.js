@@ -163,9 +163,10 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
         allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null)));
   if (!allGames.length) return h("div", {}, heading, h("p", { class: "empty" }, `No ${squad} games published yet.`));
 
-  const tiles = h("div", { class: "panel" }, h("div", { class: "tiles" },
-    tile("GP", gp), tile(picked ? "PTS" : "PPG", stat(t.pts)), tile(picked ? "REB" : "RPG", stat(t.reb)), tile(picked ? "AST" : "APG", stat(t.ast)), tile(picked ? "STL" : "SPG", stat(t.stl)), tile(picked ? "BLK" : "BPG", stat(t.blk)), tile(picked ? "TOV" : "TOPG", stat(t.tov)), tile("FG%", percent(t.fgm, t.fga) + "%"),
-    tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("FT%", percent(t.ftm, t.fta) + "%"), tile("eFG%", one(effectiveFg(t)) + "%"), tile(picked ? "OREB" : "OREB/G", stat(t.oreb))));
+  const tiles = h("div", { class: "panel" }, h("div", { class: "tiles team-tiles" },
+    tile(picked ? "PTS" : "PPG", stat(t.pts)), tile(picked ? "REB" : "RPG", stat(t.reb)), tile(picked ? "AST" : "APG", stat(t.ast)), tile(picked ? "STL" : "SPG", stat(t.stl)), tile(picked ? "BLK" : "BPG", stat(t.blk)),
+    tile(picked ? "TOV" : "TOPG", stat(t.tov)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("FT%", percent(t.ftm, t.fta) + "%"), tile("eFG%", one(effectiveFg(t)) + "%"),
+    tile(picked ? "OREB" : "OREB/G", stat(t.oreb)), tile("GP", gp)));
 
   const cell = (...v) => v.map(x => h("td", {}, x));
   const lines = g => cell(...boxColumns.map(c => c.show(g)));
