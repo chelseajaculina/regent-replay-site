@@ -215,5 +215,5 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     scored.length ? h("ul", { class: "mix" }, scored.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar-track" }, h("span", { class: "bar", style: `width:${Math.max(4, n / scoredTop * 100)}%` })), h("b", {}, n))))
       : h("p", { class: "muted" }, "No opponent baskets logged yet."));
 
-  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "two" }, mixPanel, scoredPanel));
+  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "stack" }, mixPanel, scoredPanel));
 }
