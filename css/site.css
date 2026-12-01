@@ -143,3 +143,13 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 /* Installed on a phone: iOS draws a translucent, blurred status bar over the top of the page. Push the banner below that fade so "Regent Replay" stays sharp. */
 .standalone .topbar { padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: 12px; min-height: calc(72px + env(safe-area-inset-top, 0px)); }
 .standalone .topbar .brand { font-size: 1.3rem; }
+
+/* Phone: Team Overview / Player Analytics live in a bottom tab bar. Larger screens keep the tabs under the top banner. */
+@media (max-width: 860px) {
+  .mobile-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30; padding: 0 0 env(safe-area-inset-bottom, 0px);
+    background: var(--paper); border-top: 1px solid var(--line); border-bottom: 0; box-shadow: 0 -6px 16px -10px #0a1d3650; }
+  .mobile-nav a { flex: none; display: grid; place-items: center; min-height: 54px; padding: 8px 6px; border-radius: 0; background: transparent; border-top: 3px solid transparent;
+    color: var(--muted); font-weight: 700; font-size: .85rem; text-decoration: none; }
+  .mobile-nav a[aria-current="page"] { background: transparent; color: var(--navy); border-top-color: var(--navy); }
+  main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
