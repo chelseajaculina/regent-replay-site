@@ -2,7 +2,7 @@ import { h } from "./dom.js";
 import { clipModal, profileView, rosterView, teamView } from "./views.js";
 
 const app = document.getElementById("app");
-let snapshot = null, clips = [], gameId = "", lastPlayer = "", pbpAll = false, teamGame = "";
+let snapshot = null, clips = [], gameId = "", lastPlayer = "", teamGame = "", ui = { tab: "Overview", pbpAll: false };
 
 async function load() {
   try {
@@ -30,8 +30,10 @@ function render(event) {
   if (match) {
     const id = decodeURIComponent(match[1]);
     gameId = match[2] ? decodeURIComponent(match[2]) : "";
-    if (id !== lastPlayer) lastPlayer = id;
-    app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), pbpAll, value => { pbpAll = value; render(); }));
+    const fresh = id !== lastPlayer; lastPlayer = id;
+    if (fresh) ui = { tab: "Overview", pbpAll: false };
+    const uiState = { ...ui, set: patch => { ui = { ...ui, ...patch }; render(); } };
+    app.replaceChildren(profileView(snapshot, clips, id, gameId, value => { gameId = value; ui = { ...ui, clipGame: undefined }; history.replaceState(null, "", `#/player/${encodeURIComponent(id)}${value ? "/game/" + encodeURIComponent(value) : ""}`); render(); }, clip => clipModal(clip), uiState));
   } else if (page === "team") {
     lastPlayer = "";
     app.replaceChildren(teamView(snapshot, teamGame, value => { teamGame = value; render(); }));

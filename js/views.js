@@ -2,7 +2,7 @@ import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
 import { gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
-import { clipsForPlayer, driveUrls } from "./clips.js";
+import { driveUrls } from "./clips.js";
 
 const initials = name => name.split(/\s+/).filter(Boolean).map(p => p[0]).slice(0, 2).join("").toUpperCase();
 const shortDate = v => new Date(v + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -22,63 +22,118 @@ export function rosterView(snapshot) {
     })) : h("p", { class: "empty" }, "No players published yet."));
 }
 
-export function profileView(snapshot, clips, playerId, gameId, setGame, openClip, pbpAll = false, setPbpAll = () => {}) {
+const TABS = ["Overview", "Offense", "Defense", "Clips", "Trends", "Notes"];
+const sumMap = (rows, key) => rows.reduce((m, g) => { for (const [k, n] of Object.entries(g[key] || {})) m[k] = (m[k] || 0) + (n || 0); return m; }, {});
+
+// Player page: header card with per-game stats, then Overview / Offense / Defense / Clips / Trends / Notes tabs.
+// ui = { tab, clipType, clipGame, set(patch) } holds the tab and clip filters between renders.
+export function profileView(snapshot, clips, playerId, gameId, setGame, openClip, ui = {}) {
   const player = snapshot.players.find(p => p.id === playerId);
-  if (!player) return h("div", {}, h("a", { class: "back", href: "#/players" }, "← All players"), h("p", { class: "empty" }, "That player isn't on the roster."));
+  const tabName = TABS.includes(ui.tab) ? ui.tab : "Overview", set = ui.set || (() => {});
+  const back = h("a", { class: "back", href: "#/players" }, "← All players");
+  if (!player) return h("div", {}, back, h("p", { class: "empty" }, "That player isn't on the roster."));
   const all = gamesFor(snapshot, player.id);
   const selected = all.find(g => g.id === gameId);
   const rows = selected ? [selected] : all;
-  const t = summary(rows), pg = perGame(t);
-  const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
-  const head = h("div", { class: "page-heading" }, h("div", {}, h("a", { class: "back", href: "#/players" }, "← All players"),
-    h("h1", {}, `#${player.number} ${player.name}`), h("p", {}, [player.position, player.grade ? "Grade " + player.grade : ""].filter(Boolean).join(" · "))));
-  if (!all.length) return h("div", {}, head, h("p", { class: "empty" }, "No games published for this player yet."));
+  const t = summary(rows), gp = t.gp;
+  const per = v => gp ? one(v / gp) : "0.0";
+  const stat = (label, value) => h("div", {}, h("span", {}, label), h("b", {}, value));
+  const sub = [player.grade ? "Grade " + player.grade : "", `Notre Dame San Jose Regents ${player.squad || "Varsity"}`].filter(Boolean).join(" · ");
+  if (!all.length) return h("div", {}, back, h("h1", {}, `#${player.number} ${player.name}`), h("p", { class: "empty" }, "No games published for this player yet."));
 
   const select = h("select", { "aria-label": "Game", onchange: e => setGame(e.target.value) },
     h("option", { value: "" }, `All games (${all.length})`),
     all.map(g => h("option", { value: g.id, selected: g.id === gameId }, `vs ${g.opponent} · ${shortDate(g.date)}`)));
-  const tiles = selected
-    ? [tile("PTS", points(selected)), tile("REB", selected.reb), tile("AST", selected.ast), tile("STL", selected.stl), tile("BLK", selected.blk), tile("FG%", percent(selected.fgm, selected.fga) + "%"), tile("3P%", percent(selected.tpm, selected.tpa) + "%"), tile("eFG%", one(effectiveFg(selected)) + "%"), tile("Paint touches", selected.ptouch ?? 0), tile("Scored ≤7s", selected.quick ?? 0)]
-    : [tile("GP", t.gp), tile("PPG", one(pg.pts)), tile("RPG", one(pg.reb)), tile("APG", one(pg.ast)), tile("SPG", one(t.stl / t.gp)), tile("BPG", one(t.blk / t.gp)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("Paint touches/G", one(rows.reduce((n, g) => n + (g.ptouch ?? 0), 0) / t.gp)), tile("Scored ≤7s", rows.reduce((n, g) => n + (g.quick ?? 0), 0))];
+  const head = h("div", { class: "panel profile-head" },
+    h("span", { class: "avatar", "aria-hidden": "true" }, initials(player.name)),
+    h("div", { class: "who" }, h("h1", {}, `#${player.number} ${player.name}`), h("p", { class: "muted" }, sub), h("label", { class: "game-pick" }, h("b", {}, "Game"), select)),
+    h("div", { class: "stat-strip" }, stat("PTS/G", per(t.pts)), stat("REB/G", per(t.reb)), stat("AST/G", per(t.ast)), stat("STL/G", per(t.stl)), stat("BLK/G", per(t.blk)),
+      stat("FG%", percent(t.fgm, t.fga) + "%"), stat("3PT%", percent(t.tpm, t.tpa) + "%"), stat("FT%", percent(t.ftm, t.fta) + "%"), stat("GP", gp)));
+  const tabs = h("div", { class: "tabs tab-row", role: "group", "aria-label": "Player sections" }, TABS.map(n => h("button", { "aria-pressed": String(n === tabName), onclick: () => set({ tab: n }) }, n)));
 
-  const cell = (...v) => v.map(x => h("td", {}, x));
-  const table = h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
-    h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
-    h("tbody", {}, all.map(g => h("tr", {}, h("td", {}, h("button", { class: "text-button", onclick: () => setGame(g.id) }, `vs ${g.opponent} · ${shortDate(g.date)}`)),
-      cell(...boxColumns.map(c => c.show(lineOf(g))))))),
-    h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), cell(...boxColumns.map(c => c.show(summary(all))))))));
-
-  const shots = shotsOf(rows);
-  const made = shots.filter(s => s.made).length;
-  const chart = h("div", { class: "panel" }, h("h2", {}, `Shot chart (${selected ? "this game" : "all games"})`), court(shots),
+  const kv = (label, value) => h("li", {}, h("span", {}, label), h("b", {}, value));
+  const bars = entries => { const top = Math.max(1, ...entries.map(e => e[1])); return h("ul", { class: "mix" }, entries.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar-track" }, h("span", { class: "bar", style: `width:${n / top * 100}%` })), h("b", {}, n)))); };
+  const pct = (m, a) => `${m}-${a} (${percent(m, a)}%)`;
+  const shots = shotsOf(rows), made = shots.filter(s => s.made).length;
+  const chart = title => h("div", { class: "panel" }, h("h2", {}, title), court(shots),
     h("ul", { class: "legend" }, h("li", {}, h("span", { class: "dot made" }), ` Made (${made})`), h("li", {}, h("span", { class: "x" }, "×"), ` Missed (${shots.length - made})`)));
+  const sumOf = key => rows.reduce((n, g) => n + (g[key] ?? 0), 0);
 
-  const d = snapshot.defense.find(r => r.playerId === player.id);
-  const defense = h("div", { class: "panel" }, h("h2", {}, "Defense (season)"),
-    d ? h("div", { class: "tiles", style: "grid-template-columns:repeat(auto-fit,minmax(110px,1fr))" }, tile("Shots defended", d.defAtt), tile("Defended FG%", d.defAtt ? percent(d.defMade, d.defAtt) + "%" : "—"), tile("Scored on", d.scoredOn), tile("Points allowed", d.allowed), tile("Breakdowns", d.breakdowns))
-      : h("p", { class: "empty" }, "No defensive possessions logged for this player yet."));
+  const overview = () => {
+    const cell = (...v) => v.map(x => h("td", {}, x));
+    const snap = h("div", { class: "panel" }, h("h2", {}, "Season snapshot"), h("ul", { class: "kv" },
+      kv("PTS / Game", per(t.pts)), kv("REB / Game", per(t.reb)), kv("AST / Game", per(t.ast)), kv("BLK / Game", per(t.blk)), kv("3PT%", percent(t.tpm, t.tpa) + "%"),
+      kv("Paint touches / Game", per(sumOf("ptouch"))), kv("7-sec scores / Game", per(sumOf("quick")))), h("p", { class: "muted tiny" }, `${gp} game${gp === 1 ? "" : "s"} logged`));
+    const log = h("div", { class: "panel" }, h("h2", {}, selected ? `vs ${selected.opponent} · ${shortDate(selected.date)}` : `All games (${all.length})`), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
+      h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
+      h("tbody", {}, all.map(g => h("tr", {}, h("td", {}, h("button", { class: "text-button", onclick: () => setGame(g.id) }, `vs ${g.opponent} · ${shortDate(g.date)}`)),
+        cell(...boxColumns.map(c => c.show(lineOf(g))))))),
+      h("tfoot", {}, h("tr", {}, h("td", {}, "Season total"), cell(...boxColumns.map(c => c.show(summary(all)))))))),
+      h("p", { class: "muted tiny" }, `FG ${percent(t.fgm, t.fga)}% · 3PT ${percent(t.tpm, t.tpa)}% across ${gp} game${gp === 1 ? "" : "s"}. Pick a game here or in the Game dropdown to see its summary below.`));
+    return h("div", {}, h("div", { class: "side-main" }, snap, h("div", { class: "stack" }, log, chart(`Shot chart (${selected ? "this game" : "all games"})`))), pbpPanel());
+  };
 
-  const c = clipsForPlayer(clips, player.id, selected?.videoId || "");
-  const clipBlock = (title, list) => list.length ? h("div", { class: "panel" }, h("h2", {}, `${title} (${list.length})`),
-    h("ul", { class: "clip-list" }, list.map(k => h("li", {}, h("button", { onclick: () => openClip(k) }, `▶ ${k.description} · ${mmss(k.start)}`))))) : null;
-
-  const pbp = (() => {
-    if (!selected) return h("div", { class: "panel" }, h("h2", {}, "Play by play"), h("p", { class: "muted" }, "Pick a game above to see its play by play."));
-    const groups = playsFor(snapshot, selected.videoId, pbpAll ? "" : player.id);
+  const pbpPanel = () => {
+    if (!selected) return null;
+    const groups = playsFor(snapshot, selected.videoId, ui.pbpAll ? "" : player.id);
     const clipFor = noteId => clips.find(k => k.id === noteId && k.driveId);
-    return h("div", { class: "panel" }, h("h2", {}, `Play by play · vs ${selected.opponent}`),
+    return h("div", { class: "panel", style: "margin-top:14px" }, h("h2", {}, `Play by play · vs ${selected.opponent}`),
       h("div", { class: "tabs", role: "group", "aria-label": "Play filter" },
-        h("button", { "aria-pressed": String(!pbpAll), onclick: () => setPbpAll(false) }, `#${player.number} ${player.name.split(/\s+/).pop()}`),
-        h("button", { "aria-pressed": String(pbpAll), onclick: () => setPbpAll(true) }, "All plays")),
+        h("button", { "aria-pressed": String(!ui.pbpAll), onclick: () => set({ pbpAll: false }) }, `#${player.number} ${player.name.split(/\s+/).pop()}`),
+        h("button", { "aria-pressed": String(!!ui.pbpAll), onclick: () => set({ pbpAll: true }) }, "All plays")),
       groups.length ? groups.map(g => h("div", {}, h("h3", { class: "pbp-period" }, g.period ? `Quarter ${g.period}` : "Quarter not set"),
         h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, p.label), h("span", {}, p.text),
           clipFor(p.noteId) ? h("button", { class: "text-button", onclick: () => openClip({ ...clipFor(p.noteId), description: p.text }) }, "▶ Clip") : null)))))
-        : h("p", { class: "empty" }, selected && snapshot.playByPlay?.[selected.videoId] ? "No plays involve this player in this game." : "No play-by-play was published for this game."));
-  })();
+        : h("p", { class: "empty" }, snapshot.playByPlay?.[selected.videoId] ? "No plays involve this player in this game." : "No play-by-play was published for this game."));
+  };
 
-  return h("div", {}, head, h("div", { class: "tabs" }, select), h("div", { class: "panel" }, h("div", { class: "tiles" }, tiles)),
-    h("div", { class: "two" }, chart, h("div", {}, defense)), h("div", { class: "panel" }, h("h2", {}, "Game log"), table), pbp,
-    clipBlock("Offensive clips", c.off), clipBlock("Defensive clips", c.def));
+  const offense = () => {
+    const efg = effectiveFg(t);
+    const summaryPanel = h("div", { class: "panel" }, h("h2", {}, "Offensive summary"), h("ul", { class: "kv" },
+      kv("Points", t.pts), kv("FG", pct(t.fgm, t.fga)), kv("3PT", pct(t.tpm, t.tpa)), kv("FT", pct(t.ftm, t.fta)), kv("eFG%", one(efg) + "%"), kv("Paint touches", sumOf("ptouch")), kv("Scored in 7 sec or less", sumOf("quick"))));
+    const actions = Object.entries(sumMap(rows, "offense"));
+    return h("div", { class: "three" }, summaryPanel, chart("Shot chart (offense)"),
+      h("div", { class: "panel" }, h("h2", {}, "Offensive actions"), actions.length ? bars(actions) : h("p", { class: "muted" }, "No offensive actions logged yet.")));
+  };
+
+  const defense = () => {
+    const d = snapshot.defense.find(r => r.playerId === player.id), cov = snapshot.defenseCoverage || { att: 0, attributed: 0 };
+    const reasons = Object.entries(d?.reasons || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    const top = h("div", { class: "panel" }, h("h2", {}, `Season defense · ${player.squad || "Varsity"}`), h("div", { class: "two" },
+      h("div", {}, h("h3", {}, "Scored on the most"), d && (d.scoredOn > 0 || d.defAtt > 0)
+        ? h("ul", { class: "kv" }, kv("Shots defended", d.defAtt), kv("Defended FG%", d.defAtt ? percent(d.defMade, d.defAtt) + "%" : "—"), kv("Scored on", d.scoredOn), kv("Points allowed", d.allowed))
+        : h("p", { class: "muted" }, "No opponent shots have a defender yet. In the game log, log an opponent shot, then pick who defended it.")),
+      h("div", {}, h("h3", {}, "Defensive breakdowns"), reasons.length ? bars(reasons) : h("p", { class: "muted" }, "No breakdowns tagged yet. Use the Breakdown button in the game log."))),
+      h("p", { class: "muted tiny" }, `Coverage: ${cov.attributed} of ${cov.att} logged opponent field goals name a shot defender. Defended FG% is attributed makes ÷ attributed attempts, not an overall defensive rating.`));
+    const sum = h("div", { class: "panel" }, h("h2", {}, "Defensive summary"), h("ul", { class: "kv" },
+      kv("Blocks", t.blk), kv("Steals", t.stl), kv("Rebounds", t.reb), kv("Contests", sumOf("contested")), kv("Deflections", sumOf("deflections"))));
+    const byAction = h("div", { class: "panel" }, h("h2", {}, "Defense by action"), bars(Object.entries(sumMap(rows, "defense"))));
+    return h("div", {}, top, h("div", { class: "two", style: "margin-top:14px" }, sum, byAction));
+  };
+
+  const clipsTab = () => {
+    const mine = clips.filter(c => c.driveId && c.playerIds.includes(player.id));
+    const type = ui.clipType || "", game = ui.clipGame ?? (selected?.videoId || "");
+    const shown = mine.filter(c => (!type || c.type === type) && (!game || c.videoId === game));
+    const videos = [...new Map(all.map(g => [g.videoId, g])).values()];
+    return h("div", { class: "panel" }, h("h2", {}, `${type === "OFF" ? "Offensive" : type === "DEF" ? "Defensive" : "All"} clips (${shown.length})`),
+      h("div", { class: "filters" },
+        h("label", {}, h("b", {}, "Type"), h("select", { onchange: e => set({ clipType: e.target.value }) }, [["", "All"], ["OFF", "Offense"], ["DEF", "Defense"]].map(([v, l]) => h("option", { value: v, selected: v === type }, l)))),
+        h("label", {}, h("b", {}, "Game"), h("select", { onchange: e => set({ clipGame: e.target.value }) }, h("option", { value: "" }, "All games"), videos.map(g => h("option", { value: g.videoId, selected: g.videoId === game }, `vs ${g.opponent} · ${shortDate(g.date)}`))))),
+      shown.length ? h("ul", { class: "clip-list" }, shown.map(k => h("li", {}, h("button", { onclick: () => openClip(k) }, `▶ ${k.description} · ${mmss(k.start)}`))))
+        : h("p", { class: "muted" }, `No clips mention #${player.number} ${player.name} yet. Film Room annotations that include "#${player.number} ${player.name.split(/\s+/).pop()}" (from the roster) show up here.`));
+  };
+
+  const trends = () => {
+    const list = h("div", { class: "two" }, [["Points", g => points(g)], ["Rebounds", g => g.reb || 0], ["Assists", g => g.ast || 0], ["Steals + blocks", g => (g.stl || 0) + (g.blk || 0)]].map(([title, f]) =>
+      h("div", { class: "panel" }, h("h2", {}, title), bars(all.map(g => [`${shortDate(g.date)} vs ${g.opponent}`, f(g)])))));
+    return list;
+  };
+
+  const notes = () => h("div", { class: "panel" }, h("h2", {}, "Notes"), h("p", { class: "muted" }, "No coach notes have been published for this player yet."));
+
+  const body = { Overview: overview, Offense: offense, Defense: defense, Clips: clipsTab, Trends: trends, Notes: notes }[tabName]();
+  return h("div", {}, back, head, tabs, body);
 }
 
 export function clipModal(clip, close) {
@@ -113,9 +168,9 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("FT%", percent(t.ftm, t.fta) + "%"), tile("eFG%", one(effectiveFg(t)) + "%"), tile(picked ? "OREB" : "OREB/G", stat(t.oreb))));
 
   const cell = (...v) => v.map(x => h("td", {}, x));
-  const lines = g => cell(points(g), g.reb, g.ast, g.stl, g.blk, g.tov, `${g.fgm}-${g.fga}`, `${g.tpm}-${g.tpa}`, `${g.ftm}-${g.fta}`);
-  const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", {},
-    h("thead", {}, h("tr", {}, ["Game", "PTS", "REB", "AST", "STL", "BLK", "TOV", "FG", "3P", "FT"].map(x => h("th", {}, x)))),
+  const lines = g => cell(...boxColumns.map(c => c.show(g)));
+  const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
+    h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
     h("tbody", {}, games.map(g => h("tr", {}, h("td", {}, `vs ${g.opponent} · ${shortDate(g.date)}`), lines(g)))),
     picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines(t))))));
 
@@ -126,7 +181,7 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
       : h("p", { class: "muted tiny" }, "None yet"));
   };
   const leadersPanel = h("div", { class: "panel" }, h("h2", {}, picked ? "Leaders" : "Leaders (per game)"),
-    board("Points", "pts"), board("Rebounds", "reb"), board("Assists", "ast"), board("Steals", "stl"), board("Blocks", "blk"));
+    board("Points", "pts"), board("Rebounds", "reb"), board("Assists", "ast"), board("Steals", "stl"), board("Blocks", "blk"), board("Deflections", "defl"));
 
   const shots = games.flatMap(g => shotsOf(g.rows)), made = shots.filter(s => s.made).length;
   const chart = h("div", { class: "panel" }, h("h2", {}, `Team shot chart (${picked ? "this game" : "all games"})`), court(shots),

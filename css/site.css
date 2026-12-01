@@ -168,3 +168,19 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 .box-wide th:first-child, .box-wide td:first-child { text-align: left; position: sticky; left: 0; background: var(--paper); z-index: 1; white-space: nowrap; }
 .box-wide thead th:first-child { background: #eaf0f6; }
 .box-wide tfoot td { background: #f3f6fa; }
+
+/* Player page: header card, section tabs, and the panels inside them */
+.profile-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+.profile-head .who { flex: 1 1 260px; min-width: 0; } .profile-head h1 { margin: 0; }
+.game-pick { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; }
+.stat-strip { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+.stat-strip div { display: grid; text-align: center; } .stat-strip span { font-size: .72rem; font-weight: 800; color: var(--muted); } .stat-strip b { font-size: 1.5rem; letter-spacing: -.03em; }
+.tab-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 12px 0; } .tab-row button { min-height: 36px; }
+.side-main { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.stack { display: grid; gap: 14px; min-width: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.kv { list-style: none; margin: 0; padding: 0; } .kv li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); } .kv li:last-child { border-bottom: 0; } .kv span { color: var(--muted); }
+.mix .bar-track { display: block; height: 10px; border-radius: 5px; background: var(--soft); } .mix .bar-track .bar { height: 10px; }
+.filters { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 12px; } .filters label { display: grid; gap: 4px; }
+h3 { font-size: 1rem; margin: 0 0 6px; }
+@media (max-width: 860px) { .side-main, .three { grid-template-columns: minmax(0, 1fr); } .stat-strip { justify-content: flex-start; margin-left: 0; gap: 12px; } .tab-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
