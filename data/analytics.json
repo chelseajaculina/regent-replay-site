@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T18:44:55.677Z",
+ "generatedAt": "2026-12-01T18:46:37.151Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -1213,6 +1213,7 @@
    "opponent": "Leigh Longhorns",
    "date": "2026-11-19",
    "vsDefense": {},
+   "scoredOn": {},
    "youtubeId": "dlXOjV94G9g",
    "plays": []
   },
@@ -1223,6 +1224,13 @@
     "Not set": 2,
     "Press": 26,
     "Zone": 19
+   },
+   "scoredOn": {
+    "Back door cut": 1,
+    "Late closeout": 3,
+    "Missed rotation": 1,
+    "Transition": 2,
+    "No box-out": 1
    },
    "youtubeId": "haHEF7q3dQY",
    "plays": [

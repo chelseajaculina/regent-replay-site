@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { clipLines, defenseMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
+import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
 import { driveUrls } from "./clips.js";
 import { pie } from "./pie.js";
 
@@ -209,5 +209,11 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const hustlePanel = h("div", { class: "panel" }, h("h2", {}, "Hustle plays"), h("p", { class: "muted tiny" }, "High fives, deflections, loose balls, jump balls won and paint touches."),
     pie(hustleMix(games.flatMap(g => g.rows)), "Hustle plays"));
 
-  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, mixPanel);
+  const scored = scoredOnMix(snapshot, games), scoredTop = scored.length ? scored[0][1] : 1;
+  const scoredPanel = h("div", { class: "panel" }, h("h2", {}, "How we were scored on the most"),
+    h("p", { class: "muted tiny" }, "Opponent made field goals by what went wrong or how it was inbounded. A basket with two tags counts under both."),
+    scored.length ? h("ul", { class: "mix" }, scored.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar-track" }, h("span", { class: "bar", style: `width:${Math.max(4, n / scoredTop * 100)}%` })), h("b", {}, n))))
+      : h("p", { class: "muted" }, "No opponent baskets logged yet."));
+
+  return h("div", {}, heading, tiles, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "two" }, mixPanel, scoredPanel));
 }

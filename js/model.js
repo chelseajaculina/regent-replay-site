@@ -100,3 +100,10 @@ export function hustleMix(rows) {
   const sum = key => rows.reduce((a, r) => a + (r[key] || 0), 0);
   return [["High fives", sum("hf")], ["Deflections", sum("deflections")], ["Loose balls", sum("lb")], ["Jump balls", sum("jb")], ["Paint touches", sum("ptouch")]];
 }
+
+// How the opponent scored on us: made field goals by breakdown or inbound tag, summed over the games, most common first ("Not tagged" last).
+export function scoredOnMix(snapshot, games) {
+  const counts = {};
+  for (const g of games) for (const [name, n] of Object.entries(snapshot.playByPlay?.[g.videoId]?.scoredOn || {})) counts[name] = (counts[name] || 0) + (n || 0);
+  return Object.entries(counts).filter(([, n]) => n > 0).sort((a, b) => (a[0] === "Not tagged") - (b[0] === "Not tagged") || b[1] - a[1]);
+}

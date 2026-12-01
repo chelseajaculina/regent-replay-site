@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
-import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix } from "../js/model.js";
+import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
 const g = (id, rest = {}) => ({ id, playerId: "p", date: "2026-01-0" + id, opponent: "X", reb: 1, ast: 2, stl: 0, blk: 0, fgm: 3, fga: 6, tpm: 1, tpa: 2, ftm: 2, fta: 2, shots: [], ...rest });
@@ -128,4 +128,10 @@ test("defenseMix sums shot attempts by opponent defense across games; hustleMix 
   assert.deepEqual(defenseMix(snap, [{ videoId: "a" }, { videoId: "b" }, { videoId: "c" }]), [["Man", 13], ["Zone", 5], ["Press", 1], ["Not tagged", 2]]);
   assert.deepEqual(defenseMix(snap, []), []);
   assert.deepEqual(hustleMix([{ hf: 2, deflections: 3, lb: 0, jb: 1, ptouch: 4 }, { hf: 1, deflections: 1 }]), [["High fives", 3], ["Deflections", 4], ["Loose balls", 0], ["Jump balls", 1], ["Paint touches", 4]]);
+});
+
+test("scoredOnMix sums opponent baskets by tag, most common first and Not tagged last", () => {
+  const snap = { playByPlay: { a: { scoredOn: { "Late closeout": 2, "Not tagged": 5, SLOB: 1 } }, b: { scoredOn: { SLOB: 2 } }, c: {} } };
+  assert.deepEqual(scoredOnMix(snap, [{ videoId: "a" }, { videoId: "b" }, { videoId: "c" }]), [["Late closeout", 2], ["SLOB", 3], ["Not tagged", 5]].sort((x, y) => (x[0] === "Not tagged") - (y[0] === "Not tagged") || y[1] - x[1]));
+  assert.deepEqual(scoredOnMix(snap, []), []);
 });
