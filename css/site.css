@@ -184,3 +184,22 @@ main { padding-bottom: max(45px, calc(env(safe-area-inset-bottom) + 24px)); }
 .filters { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 12px; } .filters label { display: grid; gap: 4px; }
 h3 { font-size: 1rem; margin: 0 0 6px; }
 @media (max-width: 860px) { .side-main, .three { grid-template-columns: minmax(0, 1fr); } .stat-strip { justify-content: flex-start; margin-left: 0; gap: 12px; } .tab-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Phone: compact header, Game picker fits the card, stats on two rows (PTS REB AST STL BLK / FG% 3PT% FT% GP) */
+@media (max-width: 860px) {
+  .profile-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; align-items: center; }
+  .profile-head .avatar { width: 52px; height: 52px; font-size: 1rem; }
+  .profile-head .who { display: contents; }
+  .profile-head h1 { font-size: 1.35rem; line-height: 1.15; }
+  .profile-head .who > p { grid-column: 1 / -1; font-size: .85rem; margin: 0; }
+  .profile-head .who > h1 { grid-column: 2; grid-row: 1; }
+  .game-pick { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 0; }
+  .game-pick select { width: 100%; min-width: 0; }
+  .stat-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px 4px; margin: 0; }
+  .stat-strip div { grid-column: span 2; }
+  .stat-strip b { font-size: 1.3rem; } .stat-strip span { font-size: .66rem; }
+  .stat-strip div:nth-child(6) { grid-column: 2 / span 2; }
+  .stat-strip div:nth-child(7) { grid-column: 4 / span 2; }
+  .stat-strip div:nth-child(8) { grid-column: 6 / span 2; }
+  .stat-strip div:nth-child(9) { grid-column: 8 / span 2; }
+}
