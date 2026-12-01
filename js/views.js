@@ -61,6 +61,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   const sumOf = key => rows.reduce((n, g) => n + (g[key] ?? 0), 0);
 
   const overview = () => {
+    const hustlePanel = h("div", { class: "panel" }, h("h2", {}, `Hustle plays (${selected ? "this game" : "all games"})`), pie(hustleMix(rows), "Hustle plays"));
     const cell = (...v) => v.map(x => h("td", {}, x));
     const snap = h("div", { class: "panel" }, h("h2", {}, "Season snapshot"), h("ul", { class: "kv" },
       kv("PTS / Game", per(t.pts)), kv("REB / Game", per(t.reb)), kv("AST / Game", per(t.ast)), kv("BLK / Game", per(t.blk)), kv("3PT%", percent(t.tpm, t.tpa) + "%"),
@@ -71,7 +72,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
         cell(...boxColumns.map(c => c.show(lineOf(g))))))),
       h("tfoot", {}, h("tr", {}, h("td", {}, "Season total"), cell(...boxColumns.map(c => c.show(summary(all)))))))),
       h("p", { class: "muted tiny" }, `FG ${percent(t.fgm, t.fga)}% · 3PT ${percent(t.tpm, t.tpa)}% across ${gp} game${gp === 1 ? "" : "s"}. Pick a game here or in the Game dropdown to see its summary below.`));
-    return h("div", {}, h("div", { class: "side-main" }, snap, h("div", { class: "stack" }, log, chart(`Shot chart (${selected ? "this game" : "all games"})`))), pbpPanel());
+    return h("div", {}, h("div", { class: "side-main" }, snap, h("div", { class: "stack" }, log, chart(`Shot chart (${selected ? "this game" : "all games"})`), hustlePanel)), pbpPanel());
   };
 
   const pbpPanel = () => {
