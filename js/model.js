@@ -60,13 +60,38 @@ export function offenseMix(games) {
 
 // The Clips tab: a player's plays, line by line, game by game (newest game first), each with its clip when one has been uploaded and linked.
 // `game` limits it to one video id; `side` ("OFF" or "DEF") keeps just offensive or defensive plays.
-export function clipLines(snapshot, clips, playerId, games, { game = "", side = "" } = {}) {
+// Kinds of play for the filter pills and the colored tags. An assist is a made shot this player set up (assistId), not one they scored.
+export const offenseKinds = [["", "All offense"], ["shot", "Shots"], ["assist", "Assists"], ["ft", "Free throws"], ["reb", "Rebounds"], ["tov", "Turnovers"], ["hustle", "Hustle"]];
+export const defenseKinds = [["", "All defense"], ["stop", "Stops"], ["steal", "Steals"], ["block", "Blocks"], ["defl", "Deflections"], ["dreb", "Rebounds"], ["lb", "Loose balls"], ["foul", "Fouls"], ["allowed", "Scores allowed"], ["brk", "Breakdowns"]];
+export function playKind(play, playerId) {
+  if (play.assistId && play.assistId === playerId) return "assist";
+  const k = play.kind;
+  if (/^fg[23][mx]$/.test(k)) return "shot";
+  if (k === "ftm" || k === "ftx") return "ft";
+  if (k === "oreb") return "reb";
+  if (k === "tov") return "tov";
+  if (["ptouch", "jb", "hf"].includes(k)) return "hustle";
+  if (k === "stl") return "steal";
+  if (k === "blk") return "block";
+  if (k === "defl") return "defl";
+  if (k === "dreb") return "dreb";
+  if (k === "lb") return "lb";
+  if (k === "pf" || k === "opf") return "foul";
+  if (k === "brk") return "brk";
+  if (["ofg2m", "ofg3m", "oftm"].includes(k)) return "allowed";
+  if (["ofg2x", "ofg3x", "oftx", "otov"].includes(k)) return "stop";
+  return "";
+}
+export const offenseKind = playKind; // kept for older callers and tests
+export const isAssist = (play, playerId) => playKind(play, playerId) === "assist";
+
+export function clipLines(snapshot, clips, playerId, games, { game = "", side = "", kind = "" } = {}) {
   const clipFor = noteId => clips.find(k => k.id === noteId && k.driveId) || null;
   const videos = [...new Map(games.map(g => [g.videoId, g])).values()].sort((a, b) => b.date.localeCompare(a.date) || a.opponent.localeCompare(b.opponent));
   const sections = videos.filter(g => !game || g.videoId === game).map(g => {
     const published = Boolean(snapshot.playByPlay?.[g.videoId]);
     const groups = playsFor(snapshot, g.videoId, playerId)
-      .map(group => ({ period: group.period, plays: group.plays.map(p => ({ ...p, clip: clipFor(p.noteId) })).filter(p => !side || p.side === side) }))
+      .map(group => ({ period: group.period, plays: group.plays.map(p => ({ ...p, clip: clipFor(p.noteId) })).filter(p => (!side || p.side === side) && (!kind || playKind(p, playerId) === kind)) }))
       .filter(group => group.plays.length);
     return { game: g, published, groups };
   });

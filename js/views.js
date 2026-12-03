@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason } from "./model.js";
+import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason, playKind, offenseKinds, defenseKinds } from "./model.js";
 import { driveUrls } from "./clips.js";
 import { pie } from "./pie.js";
 import { gameReport, oppFor } from "./report.js";
@@ -85,7 +85,7 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
         h("button", { "aria-pressed": String(!ui.pbpAll), onclick: () => set({ pbpAll: false }) }, `#${player.number} ${player.name.split(/\s+/).pop()}`),
         h("button", { "aria-pressed": String(!!ui.pbpAll), onclick: () => set({ pbpAll: true }) }, "All plays")),
       groups.length ? groups.map(g => h("div", {}, h("h3", { class: "pbp-period" }, g.period ? `Quarter ${g.period}` : "Quarter not set"),
-        h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, stampEl(snapshot, selected.videoId, p), p.label), h("span", {}, p.text),
+        h("ul", { class: "pbp" }, g.plays.map(p => h("li", {}, h("b", {}, stampEl(snapshot, selected.videoId, p), kindTag(p, player.id)), h("span", {}, p.text),
           clipFor(p.noteId) ? h("button", { class: "text-button", onclick: () => openClip({ ...clipFor(p.noteId), description: p.text }) }, "▶ Clip") : null)))))
         : h("p", { class: "empty" }, snapshot.playByPlay?.[selected.videoId] ? "No plays involve this player in this game." : "No play-by-play was published for this game."));
   };
@@ -114,19 +114,21 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
   };
 
   const clipsTab = () => {
-    const game = ui.clipGame ?? (selected?.videoId || ""), side = ui.clipSide || "";
+    const game = ui.clipGame ?? (selected?.videoId || ""), side = ui.clipSide || "", kinds = side === "OFF" ? offenseKinds : side === "DEF" ? defenseKinds : null, kind = kinds ? ui.clipKind || "" : "";
     const videos = [...new Map(all.map(g => [g.videoId, g])).values()];
-    const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, side });
-    const line = (sec, p) => h("li", {}, h("b", {}, stampEl(snapshot, sec.game.videoId, p), p.label), h("span", {}, p.text),
-      p.clip ? h("button", { class: "text-button", onclick: () => openClip({ ...p.clip, description: p.text }) }, "▶ Clip") : h("span", { class: "no-clip" }, "No clip"));
+    const { sections, plays, withClips } = clipLines(snapshot, clips, player.id, all, { game, side, kind });
+    const line = (sec, p) => h("li", {}, h("b", {}, stampEl(snapshot, sec.game.videoId, p), kindTag(p, player.id)), h("span", {}, p.text),
+      p.clip ? h("button", { class: "text-button", onclick: () => openClip({ ...p.clip, description: p.text }) }, "▶ Clip") : null);
     return h("div", { class: "panel" }, h("h2", {}, `Play by play (${plays} play${plays === 1 ? "" : "s"} · ${withClips} with clips)`),
       h("div", { class: "filters" },
         h("label", {}, h("b", {}, "Game"), h("select", { "aria-label": "Game", onchange: e => set({ clipGame: e.target.value }) }, h("option", { value: "" }, "All games"), videos.map(g => h("option", { value: g.videoId, selected: g.videoId === game }, `vs ${g.opponent} · ${shortDate(g.date)}`)))),
         h("div", { class: "tabs", role: "group", "aria-label": "Plays to show" },
-          [["", "All plays"], ["OFF", "Offense"], ["DEF", "Defense"]].map(([value, text]) => h("button", { "aria-pressed": String(side === value), onclick: () => set({ clipSide: value }) }, text)))),
+          [["", "All plays"], ["OFF", "Offense"], ["DEF", "Defense"]].map(([value, text]) => h("button", { "aria-pressed": String(side === value), onclick: () => set({ clipSide: value, clipKind: "" }) }, text))),
+        kinds ? h("div", { class: "tabs offense-filters", role: "group", "aria-label": "Kind of play" },
+          kinds.map(([value, text]) => h("button", { class: value ? `kind-pill kind-${value}` : "", "aria-pressed": String(kind === value), onclick: () => set({ clipKind: value }) }, text))) : null),
       sections.map(sec => h("div", { class: "clip-game" }, h("h3", { class: "clip-game-title" }, `vs ${sec.game.opponent} · ${shortDate(sec.game.date)}`),
         sec.groups.length ? sec.groups.map(gr => h("div", {}, h("h4", { class: "pbp-period" }, gr.period ? `Quarter ${gr.period}` : "Quarter not set"), h("ul", { class: "pbp" }, gr.plays.map(p => line(sec, p)))))
-          : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : side ? `No ${side === "OFF" ? "offensive" : "defensive"} plays for this player in this game.` : "No plays involve this player in this game."))));
+          : h("p", { class: "muted" }, !sec.published ? "No play-by-play was published for this game." : kind ? "No plays of this kind for this player in this game." : side ? `No ${side === "OFF" ? "offensive" : "defensive"} plays for this player in this game.` : "No plays involve this player in this game."))));
   };
 
   const trends = () => {
@@ -142,6 +144,8 @@ export function profileView(snapshot, clips, playerId, gameId, setGame, openClip
 }
 
 // The play's video time, linked to that moment in the game video when one is public.
+// A colored pill naming the kind of play (assists say "Assist"); plays with no kind fall back to their plain label.
+const kindTag = (play, playerId) => { const key = playKind(play, playerId); return key ? h("span", { class: `kind-tag kind-${key}` }, key === "assist" ? "Assist" : play.label) : play.label; };
 const stampEl = (snapshot, videoId, play) => {
   const stamp = playStamp(snapshot, videoId, play);
   if (!stamp) return null;
@@ -210,7 +214,7 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   };
   const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
     h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
-    h("tbody", {}, games.map(gameRows)),
+    h("tbody", {}, games.flatMap(gameRows)),
     picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines(t))))));
 
 

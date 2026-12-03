@@ -272,3 +272,13 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
 .box-wide .game-player td { background: var(--soft); font-weight: 400; }
 .box-wide .game-player td:first-child { padding-left: 26px; }
 .box-wide .game-player[hidden] { display: none; }
+
+/* Play by play: colored kind tags and the sub-filter pills (the pill colors match the tags) */
+.kind-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--kc, #5b6677); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.filters .offense-filters { flex-basis: 100%; }
+.kind-pill { border-left: 5px solid var(--kc, transparent); }
+.kind-pill[aria-pressed="true"] { background: var(--kc); border-color: var(--kc); color: #fff; }
+.kind-shot { --kc: #1b7a3d; } .kind-assist { --kc: #2563c9; } .kind-reb, .kind-dreb { --kc: #e07a10; } .kind-tov { --kc: #c62828; }
+.kind-ft { --kc: #e0559a; } .kind-hustle, .kind-lb { --kc: #7e3fc2; }
+.kind-steal { --kc: #0e7490; } .kind-block { --kc: #0a1e39; } .kind-defl { --kc: #4aa3df; } .kind-foul { --kc: #8a5a2b; }
+.kind-brk, .kind-allowed { --kc: #8f1d2c; } .kind-stop { --kc: #3b7d3a; }

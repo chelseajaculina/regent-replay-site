@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
 import { gameReport, oppFor } from "../js/report.js";
-import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix } from "../js/model.js";
+import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix, offenseKind, isAssist } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
 const g = (id, rest = {}) => ({ id, playerId: "p", date: "2026-01-0" + id, opponent: "X", reb: 1, ast: 2, stl: 0, blk: 0, fgm: 3, fga: 6, tpm: 1, tpa: 2, ftm: 2, fta: 2, shots: [], ...rest });
@@ -154,4 +154,31 @@ test("oppFor adds up the opponent totals the snapshot published, or reports none
   const r = oppFor(snap, ["a", "b"]);
   assert.deepEqual([r.opp.fgm, r.opp.pts, r.scoredOn], [3, 30, { SLOB: 1 }]);
   assert.equal(oppFor(snap, ["b"]).opp, null);
+});
+
+test("offenseKind marks a player's assists apart from their own shots", () => {
+  const made = { kind: "fg2m", assistId: "b", playerIds: ["a", "b"] };
+  assert.equal(offenseKind(made, "a"), "shot");
+  assert.equal(offenseKind(made, "b"), "assist");
+  assert.equal(isAssist(made, "b"), true);
+  assert.equal(offenseKind({ kind: "ftx", assistId: null, playerIds: ["a"] }, "a"), "ft");
+  assert.equal(offenseKind({ kind: "oreb", assistId: null, playerIds: ["a"] }, "a"), "reb");
+  assert.equal(offenseKind({ kind: "dreb", assistId: null, playerIds: ["a"] }, "a"), "dreb");
+  assert.equal(offenseKind({ kind: "ofg3m", assistId: null, playerIds: ["a"] }, "a"), "allowed");
+});
+
+test("clipLines filters offense plays by kind", () => {
+  const plays = [
+    { id: 1, t: 1, period: 1, side: "OFF", kind: "fg2m", assistId: "b", label: "2PT made", text: "", playerIds: ["a", "b"], noteId: null },
+    { id: 2, t: 2, period: 1, side: "OFF", kind: "fg3x", assistId: null, label: "3PT missed", text: "", playerIds: ["b"], noteId: null },
+    { id: 3, t: 3, period: 1, side: "DEF", kind: "stl", assistId: null, label: "Steal", text: "", playerIds: ["b"], noteId: null },
+  ];
+  const snap = { playByPlay: { v: { plays } } };
+  const games = [{ videoId: "v", date: "2026-01-01", opponent: "X" }];
+  const count = opts => clipLines(snap, [], "b", games, opts).plays;
+  assert.equal(count({}), 3);
+  assert.equal(count({ side: "OFF" }), 2);
+  assert.equal(count({ side: "OFF", kind: "assist" }), 1);
+  assert.equal(count({ side: "OFF", kind: "shot" }), 1);
+  assert.equal(count({ side: "DEF", kind: "steal" }), 1);
 });
