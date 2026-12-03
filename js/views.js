@@ -198,10 +198,21 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
 
   const cell = (...v) => v.map(x => h("td", {}, x));
   const lines = g => cell(...boxColumns.map(c => c.show(g)));
+  // Game log: one row per game; tap a game to open every player's stats for it (a single picked game opens by itself).
+  const who = id => snapshot.players.find(p => p.id === id);
+  const gameRows = g => {
+    const sorted = g.rows.slice().sort((a, b) => (who(a.playerId)?.number ?? 99) - (who(b.playerId)?.number ?? 99));
+    const players = sorted.map(row => { const p = who(row.playerId); return h("tr", { class: "game-player", hidden: !picked }, h("td", {}, p ? `#${p.number} ${p.name}` : row.playerId), cell(...boxColumns.map(c => c.show(lineOf(row))))); });
+    const toggle = h("button", { type: "button", class: "text-button game-toggle", "aria-expanded": String(!!picked), title: "Show each player's stats for this game",
+      onclick: () => { const open = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(open)); players.forEach(r => { r.hidden = !open; }); } },
+      `vs ${g.opponent} · ${shortDate(g.date)}`);
+    return [h("tr", { class: "game-row" }, h("td", {}, toggle), lines(g)), ...players];
+  };
   const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
     h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
-    h("tbody", {}, games.map(g => h("tr", {}, h("td", {}, `vs ${g.opponent} · ${shortDate(g.date)}`), lines(g)))),
+    h("tbody", {}, games.map(gameRows)),
     picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines(t))))));
+
 
   const board = (title, stat) => {
     const list = leaders(snapshot, squad, stat, 3, key);
@@ -226,18 +237,6 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
       h("div", {}, h("h3", { class: "report-work" }, "3 things to work on defensively"), list(report.defense, "Not enough film logged for this game to judge the defense.")));
   };
   const reportTitle = g => { const s = snapshot.playByPlay?.[g.videoId]?.score; return `vs ${g.opponent} · ${shortDate(g.date)}${s && (s.us || s.opp) ? ` · ${s.us > s.opp ? "W" : s.us < s.opp ? "L" : "T"} ${s.us}–${s.opp}` : ""}`; };
-  // Box score for one game: every player who has a line, by jersey number, then the team total.
-  const boxFor = g => {
-    const who = id => snapshot.players.find(p => p.id === id);
-    const sorted = g.rows.slice().sort((a, b) => (who(a.playerId)?.number ?? 99) - (who(b.playerId)?.number ?? 99));
-    return h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
-      h("thead", {}, h("tr", {}, h("th", {}, "Player"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
-      h("tbody", {}, sorted.map(row => { const p = who(row.playerId); return h("tr", {}, h("td", {}, p ? `#${p.number} ${p.name}` : row.playerId), cell(...boxColumns.map(c => c.show(lineOf(row))))); })),
-      h("tfoot", {}, h("tr", {}, h("td", {}, "Team"), lines(g)))));
-  };
-  const boxPanel = h("div", { class: "panel" }, h("h2", {}, picked ? `Box score · vs ${picked.opponent}` : "Box scores"),
-    picked ? boxFor(picked)
-      : [...games].reverse().map((g, i) => h("details", { class: "report-game", open: i === 0 }, h("summary", {}, reportTitle(g)), boxFor(g))));
   const reportPanel = h("div", { class: "panel" }, h("h2", {}, picked ? "Game report" : "Game reports"),
     h("p", { class: "muted tiny" }, "Picked automatically by comparing each area with typical high-school numbers: the three best offensive areas and the three weakest defensive areas."),
     picked ? reportBody(picked)
@@ -259,5 +258,5 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     scored.length ? h("ul", { class: "mix" }, scored.map(([name, n]) => h("li", {}, h("span", {}, name), h("span", { class: "bar-track" }, h("span", { class: "bar", style: `width:${Math.max(4, n / scoredTop * 100)}%` })), h("b", {}, n))))
       : h("p", { class: "muted" }, "No opponent baskets logged yet."));
 
-  return h("div", {}, heading, tiles, reportPanel, boxPanel, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "stack" }, mixPanel, scoredPanel));
+  return h("div", {}, heading, tiles, reportPanel, h("div", { class: "two" }, chart, leadersPanel), h("div", { class: "two" }, defensePanel, hustlePanel), table, h("div", { class: "stack" }, mixPanel, scoredPanel));
 }

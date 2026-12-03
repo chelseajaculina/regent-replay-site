@@ -263,3 +263,12 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
 .team-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
 .team-tiles div, .team-tiles div:nth-child(-n+5) { grid-column: auto !important; min-height: 78px; align-content: center; padding: 10px 4px !important; }
 @media (max-width: 860px) { .team-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; } .team-tiles b { font-size: 1.3rem; } .team-tiles span { font-size: .68rem; } }
+
+/* Game log: tap a game to open its player rows */
+.game-toggle::before { content: "▸"; display: inline-block; width: 1.1em; transition: transform .12s; }
+.game-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+.box-wide .game-row td:first-child, .box-wide .game-player td:first-child { text-align: left; }
+.box-wide .game-row td { font-weight: 700; }
+.box-wide .game-player td { background: var(--soft); font-weight: 400; }
+.box-wide .game-player td:first-child { padding-left: 26px; }
+.box-wide .game-player[hidden] { display: none; }
