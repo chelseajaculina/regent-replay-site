@@ -282,3 +282,13 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
 .kind-ft { --kc: #e0559a; } .kind-hustle, .kind-lb { --kc: #7e3fc2; }
 .kind-steal { --kc: #0e7490; } .kind-block { --kc: #0a1e39; } .kind-defl { --kc: #4aa3df; } .kind-foul { --kc: #8a5a2b; }
 .kind-brk, .kind-allowed { --kc: #8f1d2c; } .kind-stop { --kc: #3b7d3a; }
+
+/* Overall record: one quiet row with the game dropdown (no box) */
+.record-row { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 12px; }
+.team-record { display: flex; align-items: center; gap: 12px; }
+.record-main b { font-size: 2rem; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--navy-deep, #0a1e39); }
+.record-meta { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.record-chips { display: flex; gap: 5px; }
+.result-chip { min-width: 30px; min-height: 30px; padding: 0 8px; border-radius: 8px; font-weight: 800; font-size: .8rem; border: 0; color: #fff; }
+.result-chip.win { background: #1b7a3d; } .result-chip.loss { background: #c62828; } .result-chip.tie { background: #7a8696; }
+.result-chip[aria-pressed="true"] { outline: 3px solid var(--navy-deep, #0a1e39); outline-offset: 1px; }

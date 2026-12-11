@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { points, percent, effectiveFg, totals, perGame, boxColumns, lineOf } from "../js/stats.js";
 import { gameReport, oppFor } from "../js/report.js";
-import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix, offenseKind, isAssist } from "../js/model.js";
+import { playerRows, summary, clockTime, playStamp, defenseMix, hustleMix, scoredOnMix, offenseKind, isAssist, teamRecord } from "../js/model.js";
 import { clipsForPlayer, driveUrls } from "../js/clips.js";
 
 const g = (id, rest = {}) => ({ id, playerId: "p", date: "2026-01-0" + id, opponent: "X", reb: 1, ast: 2, stl: 0, blk: 0, fgm: 3, fga: 6, tpm: 1, tpa: 2, ftm: 2, fta: 2, shots: [], ...rest });
@@ -181,4 +181,10 @@ test("clipLines filters offense plays by kind", () => {
   assert.equal(count({ side: "OFF", kind: "assist" }), 1);
   assert.equal(count({ side: "OFF", kind: "shot" }), 1);
   assert.equal(count({ side: "DEF", kind: "steal" }), 1);
+});
+
+test("teamRecord counts wins and losses from published scores and skips unscored games", () => {
+  const snap = { playByPlay: { a: { score: { us: 53, opp: 42 } }, b: { score: { us: 40, opp: 50 } }, c: { score: { us: 0, opp: 0 } }, d: { score: { us: 30, opp: 30 } } } };
+  const games = ["a", "b", "c", "d", "e"].map(videoId => ({ videoId }));
+  assert.deepEqual(teamRecord(snap, games), { w: 1, l: 1, t: 1, unscored: 2 });
 });

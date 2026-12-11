@@ -1,7 +1,7 @@
 import { h } from "./dom.js";
 import { court } from "./court.js";
 import { average, boxColumns, effectiveFg, lineOf, one, percent, perGame, points } from "./stats.js";
-import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason, playKind, offenseKinds, defenseKinds } from "./model.js";
+import { clipLines, defenseMix, scoredOnMix, hustleMix, playStamp, gamesFor, leaders, offenseMix, playerRows, playsFor, shotsOf, summary, teamGames, teamSeason, playKind, offenseKinds, defenseKinds, teamRecord } from "./model.js";
 import { driveUrls } from "./clips.js";
 import { pie } from "./pie.js";
 import { gameReport, oppFor } from "./report.js";
@@ -179,7 +179,28 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   const tile = (label, value) => h("div", {}, h("b", {}, value), h("span", {}, label));
   const per = value => gp ? one(value / gp) : "—";
   const stat = value => picked ? value : per(value); // one game shows totals; all games show per-game averages
+  // Team points come from the final score when one is published (the players' lines can miss points), otherwise from the players' lines.
+  const ptsOf = g => { const s = snapshot.playByPlay?.[g.videoId]?.score; return s && (s.us || s.opp) ? s.us : g.pts; };
+  const teamPts = games.reduce((sum, g) => sum + ptsOf(g), 0);
   // Final score under the dropdown, when one game is picked and its score was published.
+  // Overall record under the title: wins-losses across every game with a published score, win %, average score, and one chip per game
+  // (W / L / – for no score) that opens that game.
+  const record = (() => {
+    const r = teamRecord(snapshot, allGames);
+    const scoreOf = g => { const s = snapshot.playByPlay?.[g.videoId]?.score; return s && (s.us || s.opp) ? s : null; };
+    const scored = allGames.map(scoreOf).filter(Boolean);
+    if (!scored.length) return null;
+    const avg = key => scored.reduce((a, s) => a + s[key], 0) / scored.length;
+    const chips = allGames.filter(scoreOf).map(g => {
+      const s = scoreOf(g), result = s.us > s.opp ? "W" : s.us < s.opp ? "L" : "T";
+      return h("button", { type: "button", class: `result-chip ${result === "W" ? "win" : result === "L" ? "loss" : "tie"}`, "aria-pressed": String(g.key === key),
+        title: `vs ${g.opponent} · ${shortDate(g.date)}· ${result} ${s.us}–${s.opp}`, onclick: () => setKey(g.key === key ? "" : g.key) }, result);
+    });
+    return h("div", { class: "team-record", "aria-label": `Team record ${r.w} wins, ${r.l} losses` },
+      h("div", { class: "record-main" }, h("b", {}, `${r.w}–${r.l}${r.t ? `–${r.t}` : ""}`)),
+      h("div", { class: "record-meta" }, h("span", {}, `Avg ${one(avg("us"))}–${one(avg("opp"))}`)),
+      h("div", { class: "record-chips", role: "group", "aria-label": "Results by game; tap one to open that game" }, chips));
+  })();
   const finalScore = g => {
     const s = g && snapshot.playByPlay?.[g.videoId]?.score;
     if (!s || (!s.us && !s.opp)) return null;
@@ -188,7 +209,7 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
       side(s.opp, g.opponent, s.opp > s.us ? "lead" : ""), h("span", { class: "board-mid" }, "Final"), side(s.us, "Regent", s.us > s.opp ? "lead" : ""));
   };
   const heading = h("div", { class: "page-heading" }, h("div", {}, h("h1", {}, "Team Overview"), h("p", { class: "season-tag" }, "2026-27 Varsity"), h("p", {}, "Combined stats for every player logged in each game."),
-    h("div", { class: "tabs" },
+    h("div", { class: "tabs record-row" }, record,
       allGames.length ? h("select", { "aria-label": "Game", onchange: e => setKey(e.target.value) },
         h("option", { value: "" }, `All games (${allGames.length})`),
         allGames.map(g => h("option", { value: g.key, selected: g.key === key }, `vs ${g.opponent} · ${shortDate(g.date)}`))) : null),
@@ -196,7 +217,7 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
   if (!allGames.length) return h("div", {}, heading, h("p", { class: "empty" }, `No ${squad} games published yet.`));
 
   const tiles = h("div", { class: "panel" }, h("div", { class: "tiles team-tiles" },
-    tile(picked ? "PTS" : "PPG", stat(t.pts)), tile(picked ? "REB" : "RPG", stat(t.reb)), tile(picked ? "AST" : "APG", stat(t.ast)), tile(picked ? "STL" : "SPG", stat(t.stl)), tile(picked ? "BLK" : "BPG", stat(t.blk)),
+    tile(picked ? "PTS" : "PPG", stat(teamPts)), tile(picked ? "REB" : "RPG", stat(t.reb)), tile(picked ? "AST" : "APG", stat(t.ast)), tile(picked ? "STL" : "SPG", stat(t.stl)), tile(picked ? "BLK" : "BPG", stat(t.blk)),
     tile(picked ? "TOV" : "TOPG", stat(t.tov)), tile("FG%", percent(t.fgm, t.fga) + "%"), tile("3P%", percent(t.tpm, t.tpa) + "%"), tile("FT%", percent(t.ftm, t.fta) + "%"), tile("eFG%", one(effectiveFg(t)) + "%"),
     tile(picked ? "OREB" : "OREB/G", stat(t.oreb)), tile("GP", gp)));
 
@@ -210,12 +231,12 @@ export function teamView(snapshot, key = "", setKey = () => {}) {
     const toggle = h("button", { type: "button", class: "text-button game-toggle", "aria-expanded": String(!!picked), title: "Show each player's stats for this game",
       onclick: () => { const open = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(open)); players.forEach(r => { r.hidden = !open; }); } },
       `vs ${g.opponent} · ${shortDate(g.date)}`);
-    return [h("tr", { class: "game-row" }, h("td", {}, toggle), lines(g)), ...players];
+    return [h("tr", { class: "game-row" }, h("td", {}, toggle), lines({ ...g, pts: ptsOf(g) })), ...players];
   };
   const table = h("div", { class: "panel" }, h("h2", {}, "Game log"), h("div", { class: "table-scroll" }, h("table", { class: "box-wide" },
     h("thead", {}, h("tr", {}, h("th", {}, "Game"), boxColumns.map(c => h("th", { title: c.title }, c.key)))),
     h("tbody", {}, games.flatMap(gameRows)),
-    picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines(t))))));
+    picked ? null : h("tfoot", {}, h("tr", {}, h("td", {}, "Season"), lines({ ...t, pts: teamPts }))))));
 
 
   const board = (title, stat) => {

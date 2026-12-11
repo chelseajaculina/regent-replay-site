@@ -37,6 +37,17 @@ export function teamGames(snapshot, squad) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// Win-loss record from the published final scores. Games with no score (no film logged) are left out and counted separately.
+export function teamRecord(snapshot, games) {
+  let w = 0, l = 0, t = 0, unscored = 0;
+  for (const g of games) {
+    const s = snapshot.playByPlay?.[g.videoId]?.score;
+    if (!s || (!s.us && !s.opp)) { unscored++; continue; }
+    if (s.us > s.opp) w++; else if (s.us < s.opp) l++; else t++;
+  }
+  return { w, l, t, unscored };
+}
+
 // The squad's season line across its games.
 export function teamSeason(games) {
   const rows = games.flatMap(g => g.rows);

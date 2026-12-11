@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T22:13:24.837Z",
+ "generatedAt": "2026-12-11T18:40:14.417Z",
  "players": [
   {
    "id": "9b6a65b3-760b-4ab7-9780-88cd214ecd83",
@@ -2147,8 +2147,8 @@
    "vsDefense": {},
    "scoredOn": {},
    "score": {
-    "us": 0,
-    "opp": 0
+    "us": 52,
+    "opp": 46
    },
    "oppTotals": {
     "fgm": 0,
@@ -6768,8 +6768,8 @@
    "vsDefense": {},
    "scoredOn": {},
    "score": {
-    "us": 0,
-    "opp": 0
+    "us": 74,
+    "opp": 10
    },
    "oppTotals": {
     "fgm": 0,
@@ -6791,8 +6791,8 @@
    "vsDefense": {},
    "scoredOn": {},
    "score": {
-    "us": 0,
-    "opp": 0
+    "us": 31,
+    "opp": 45
    },
    "oppTotals": {
     "fgm": 0,
@@ -6814,8 +6814,8 @@
    "vsDefense": {},
    "scoredOn": {},
    "score": {
-    "us": 0,
-    "opp": 0
+    "us": 45,
+    "opp": 36
    },
    "oppTotals": {
     "fgm": 0,
